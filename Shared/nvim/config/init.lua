@@ -262,7 +262,13 @@ require('lazy').setup({
           callback = function(ev)
             -- No parser for this filetype -> keep regex syntax and indent.
             if not pcall(vim.treesitter.start, ev.buf) then return end
-            vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            -- Only switch indent when the language ships indent queries
+            -- (c_sharp has none; Vim's built-in C# indent is better there).
+            local lang = vim.treesitter.language.get_lang(vim.bo[ev.buf].filetype)
+            local ok, query = pcall(vim.treesitter.query.get, lang, 'indents')
+            if ok and query then
+              vim.bo[ev.buf].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+            end
           end,
         })
       end)

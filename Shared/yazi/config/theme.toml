@@ -1,40 +1,84 @@
-[manager]
-cwd = { fg = "#7aa2f7", bold = true }
-hovered = { fg = "#1f2335", bg = "#7dcfff", bold = true }
-preview_hovered = { underline = true }
-find_keyword = { fg = "#ff9e64", bold = true }
-find_position = { fg = "#bb9af7", bg = "reset", bold = true }
-marker_copied = { fg = "#9ece6a", bg = "#9ece6a" }
-marker_cut = { fg = "#f7768e", bg = "#f7768e" }
-marker_marked = { fg = "#e0af68", bg = "#e0af68" }
+# Theme for Yazi >= 26.x. Section names follow the current schema
+# ([mgr], [indicator], [mode], [pick]); the old [manager], hovered,
+# mode_normal and [select] keys are silently ignored by current Yazi.
+[mgr]
+cwd = { fg = "#3459a8", bold = true }
+find_keyword = { fg = "#a34700", bold = true }
+find_position = { fg = "#6741a5", bg = "#eee7ff", bold = true }
+marker_copied = { fg = "#347a2e", bg = "#347a2e" }
+marker_cut = { fg = "#b72d47", bg = "#b72d47" }
+marker_marked = { fg = "#9c6500", bg = "#9c6500" }
+
+[indicator]
+parent = { fg = "#151a25", bg = "#c6dafc" }
+current = { fg = "#151a25", bg = "#c6dafc", bold = true }
+preview = { underline = true }
+
+[mode]
+normal_main = { fg = "#ffffff", bg = "#3459a8", bold = true }
+normal_alt = { fg = "#3459a8", bg = "#e3e8f2" }
+select_main = { fg = "#ffffff", bg = "#347a2e", bold = true }
+select_alt = { fg = "#347a2e", bg = "#e3e8f2" }
+unset_main = { fg = "#ffffff", bg = "#b72d47", bold = true }
+unset_alt = { fg = "#b72d47", bg = "#e3e8f2" }
 
 [status]
-separator_open = ""
-separator_close = ""
-mode_normal = { fg = "#1f2335", bg = "#7aa2f7", bold = true }
-mode_select = { fg = "#1f2335", bg = "#9ece6a", bold = true }
-mode_unset = { fg = "#1f2335", bg = "#f7768e", bold = true }
+sep_left = { open = "", close = "" }
+sep_right = { open = "", close = "" }
 
 [input]
-border = { fg = "#7aa2f7" }
+border = { fg = "#3459a8" }
 title = {}
 value = {}
 selected = { reversed = true }
 
-[select]
-border = { fg = "#7aa2f7" }
-active = { fg = "#bb9af7", bold = true }
+[pick]
+border = { fg = "#3459a8" }
+active = { fg = "#6741a5", bold = true }
 inactive = {}
 
 [tasks]
-border = { fg = "#7aa2f7" }
+border = { fg = "#3459a8" }
 title = {}
 hovered = { underline = true }
 
 [which]
-mask = { bg = "#1a1b26" }
-cand = { fg = "#7dcfff" }
-rest = { fg = "#c0caf5" }
-desc = { fg = "#bb9af7" }
+mask = {}
+cand = { fg = "#006c91" }
+rest = { fg = "#30384f" }
+desc = { fg = "#6741a5" }
 separator = " ➜ "
-separator_style = { fg = "#565f89" }
+separator_style = { fg = "#4c5875" }
+
+[icon]
+prepend_exts = [
+    { name = "lua", text = "🌙", fg = "#24658c" },
+    { name = "py", text = "🐍", fg = "#8a6200" },
+    { name = "js", text = "JS", fg = "#f1e05a" },
+    { name = "ts", text = "TS", fg = "#3178c6" },
+    { name = "json", text = "{}", fg = "#cbcb41" },
+    { name = "toml", text = "⚙", fg = "#347a2e" },
+    { name = "yaml", text = "Y", fg = "#f7768e" },
+    { name = "yml", text = "Y", fg = "#f7768e" },
+    { name = "md", text = "M", fg = "#3459a8" },
+    { name = "txt", text = "T", fg = "#30384f" },
+    { name = "sh", text = "$", fg = "#347a2e" },
+    { name = "zsh", text = "$", fg = "#347a2e" },
+    { name = "rs", text = "R", fg = "#dea584" },
+    { name = "go", text = "Go", fg = "#00add8" },
+    { name = "html", text = "H", fg = "#e34c26" },
+    { name = "css", text = "C", fg = "#563d7c" },
+    { name = "png", text = "🖼", fg = "#6741a5" },
+    { name = "jpg", text = "🖼", fg = "#6741a5" },
+    { name = "jpeg", text = "🖼", fg = "#6741a5" },
+    { name = "gif", text = "🖼", fg = "#6741a5" },
+    { name = "pdf", text = "PDF", fg = "#f7768e" },
+    { name = "zip", text = "ZIP", fg = "#e0af68" },
+    { name = "gz", text = "ZIP", fg = "#e0af68" },
+]
+prepend_conds = [
+    { if = "dir", text = "📁", fg = "#3459a8" },
+    { if = "link", text = "↗", fg = "#006c91" },
+    { if = "orphan", text = "!", fg = "#b72d47" },
+    { if = "exec", text = "⚡", fg = "#347a2e" },
+]

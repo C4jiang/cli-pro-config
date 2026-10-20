@@ -1,4 +1,4 @@
-local uv = vim.uv or vim.loop ---@diagnostic disable-line: deprecated
+local uv = vim.uv
 
 local error_once = require('gitsigns.message').error_once
 local log = require('gitsigns.debug.log')
@@ -141,13 +141,14 @@ local function incremental_iter(readline, commits, result)
   then
     commit = vim.tbl_extend('force', commit, NOT_COMMITTED)
   end
-  commits[sha] = commit --[[@as Gitsigns.CommitInfo]]
+  local commit_info = commit --[[@as Gitsigns.CommitInfo]]
+  commits[sha] = commit_info
 
   for j = 0, size - 1 do
     result[final_lnum + j] = {
       final_lnum = final_lnum + j,
       orig_lnum = orig_lnum + j,
-      commit = commits[sha],
+      commit = commit_info,
       filename = filename,
       previous_filename = previous_filename,
       previous_sha = previous_sha,
@@ -225,11 +226,10 @@ end
 function M.run_blame(obj, contents, lnum, revision, opts)
   local ret = {} --- @type table<integer,Gitsigns.BlameInfo>
 
-  if not obj.object_name or obj.repo.abbrev_head == '' then
-    assert(contents, 'contents must be provided for untracked files')
-    -- As we support attaching to untracked files we need to return something if
-    -- the file isn't isn't tracked in git.
-    -- If abbrev_head is empty, then assume the repo has no commits
+  if obj.object_missing or not obj.object_name or obj.repo.abbrev_head == '' then
+    assert(contents, 'contents must be provided for files without a base object')
+    -- Untracked files and files missing from the selected revision have no
+    -- blame source, so report their contents as uncommitted.
     local commit = not_committed(obj.file)
     for i in ipairs(contents) do
       ret[i] = {

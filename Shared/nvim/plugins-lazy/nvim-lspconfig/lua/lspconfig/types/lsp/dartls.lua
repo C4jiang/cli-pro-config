@@ -175,6 +175,12 @@
 ---@field debugExternalPackageLibraries? boolean
 ---Whether to mark Dart SDK libraries (`dart:*`) as debuggable, enabling stepping into them while debugging.
 ---@field debugSdkLibraries? boolean
+---The default exception pause mode. VS Code may persist settings in existing workspaces, so this only controls the default setting advertised by the debug adapter.
+---
+---```lua
+---default = "unhandled"
+---```
+---@field defaultExceptionPauseMode? "none" | "unhandled" | "all"
 ---Whether to launch external DevTools windows using Chrome or the system default browser. This setting is ignored for remote workspaces (including Docker, SSH, WSL).
 ---
 ---```lua
@@ -284,22 +290,28 @@
 ---default = {}
 ---```
 ---@field flutterAttachAdditionalArgs? string[]
----The programming language to use for Android apps when creating new projects using the 'Flutter: New Project' command.
+---The programming language to use for Android apps when creating new projects using the 'Flutter: Create New Project' command.
 ---
 ---```lua
 ---default = "kotlin"
 ---```
 ---@field flutterCreateAndroidLanguage? "java" | "kotlin"
----The programming language to use for iOS apps when creating new projects using the 'Flutter: New Project' command. This is only supported up until Flutter 3.22 after which it will be ignored.
+---The programming language to use for iOS apps when creating new projects using the 'Flutter: Create New Project' command. This is only supported up until Flutter 3.22 after which it will be ignored.
 ---
 ---```lua
 ---default = "swift"
 ---```
 ---@field flutterCreateIOSLanguage? "objc" | "swift"
----The organization responsible for your new Flutter project, in reverse domain name notation (e.g. `com.google`). This string is used in Java package names and as prefix in the iOS bundle identifier when creating new projects using the 'Flutter: New Project' command.
+---The organization responsible for your new Flutter project, in reverse domain name notation (e.g. `com.google`). This string is used in Java package names and as prefix in the iOS bundle identifier when creating new projects using the 'Flutter: Create New Project' command.
 ---@field flutterCreateOrganization? string
----The platforms to enable for new projects created using the 'Flutter: New Project' command. If unset, all platforms will be enabled.
+---The platforms to enable for new projects created using the 'Flutter: Create New Project' command. If unset, all platforms will be enabled.
 ---@field flutterCreatePlatforms? string[]
+---Whether to prompt for platforms when running 'Flutter: Create New Project'.
+---
+---```lua
+---default = true
+---```
+---@field flutterCreatePromptForPlatforms? boolean
 ---Custom emulators to show in the emulator list for easier launching. If IDs match existing emulators returned by Flutter, the custom emulators will override them.
 ---
 ---```lua
@@ -326,12 +338,6 @@
 ---default = "manual"
 ---```
 ---@field flutterHotReloadOnSave? "never" | "manual" | "manualIfDirty" | "all" | "allIfDirty"
----Whether to show the Flutter Outline tree in the sidebar.
----
----```lua
----default = true
----```
----@field flutterOutline? boolean
 ---Whether to remember which device was last (explicitly) selected for each project. When the remembered device is selected, it will prevent newly-connected mobile devices from being automatically selected (regardless of the `#dart.flutterSelectDeviceWhenConnected#` setting).
 ---
 ---```lua
@@ -438,6 +444,12 @@
 ---default = true
 ---```
 ---@field insertArgumentPlaceholders? boolean
+---Whether to enable the Interactive Forms feature used for accepting user input during refactors.
+---
+---```lua
+---default = true
+---```
+---@field interactiveForms? boolean
 ---**LEGACY SETTING: Use `formatter.page_width` in `analysis_options.yaml` instead.**
 ---
 ---The maximum length of a line of code. This is used by the document formatter. If you change this value, you may wish to update `editor.rulers` (which draws vertical lines in the editor) in the `["dart"]` section of your settings to match.
@@ -487,7 +499,7 @@
 ---default = true
 ---```
 ---@field notifyAnalyzerErrors? boolean
----Whether to use the --offline switch for commands like 'pub get' and 'Flutter: New Project'.
+---Whether to use the --offline switch for commands like 'pub get' and 'Flutter: Create New Project'.
 ---@field offline? boolean
 ---**Deprecated**: Whether to ignore workspace folders and perform analysis based on the open files. This setting can make performance significantly worse when moving around a project and is not recommended.
 ---@field onlyAnalyzeProjectsWithOpenFiles? boolean
@@ -653,12 +665,12 @@
 ---default = {}
 ---```
 ---@field testAdditionalArgs? string[]
----How to identify tests when running/debugging. `name` is compatible with older versions of `package:test` but cannot handle some complex/dynamic test names. `line` will prefer to run tests by their line numbers (when available) and fall back to `name` only if the line number is unavailable.
+---How to identify tests when running/debugging. `name` is compatible with older versions of `package:test` but cannot handle some complex/dynamic test names. `line` will prefer to run tests by their line numbers (when available) and fall back to `name` only if the line number is unavailable. `auto` will attempt to select the best mode automatically.
 ---
 ---```lua
 ---default = "name"
 ---```
----@field testInvocationMode? "name" | "line"
+---@field testInvocationMode? "name" | "line" | "auto"
 ---Additional args to pass to the `dart tooling-daemon` command that runs as a background service (requires restart).
 ---
 ---```lua

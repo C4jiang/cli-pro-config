@@ -13,7 +13,7 @@ max_height = 1600
 
 [opener]
 edit = [
-  { run = 'nvim "$@"', block = true, for = "unix" }
+  { run = 'nvim -- %s', block = true, for = "unix" }
 ]
 
 [open]

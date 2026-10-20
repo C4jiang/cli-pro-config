@@ -2,7 +2,7 @@
 ---
 --- https://github.com/docker/docker-language-server
 ---
---- `docker-langserver-server` can be installed via `go`:
+--- `docker-language-server` can be installed via `go`:
 --- ```sh
 --- go install github.com/docker/docker-language-server/cmd/docker-language-server@latest
 --- ```
@@ -10,10 +10,12 @@
 ---@type vim.lsp.Config
 return {
   cmd = { 'docker-language-server', 'start', '--stdio' },
-  filetypes = { 'dockerfile', 'yaml.docker-compose' },
+  filetypes = { 'dockerfile', 'yaml.docker-compose', 'hcl.docker-bake' },
   get_language_id = function(_, ftype)
     if ftype == 'yaml.docker-compose' or ftype:lower():find('ya?ml') then
       return 'dockercompose'
+    elseif ftype == 'hcl.docker-bake' then
+      return 'dockerbake'
     else
       return ftype
     end

@@ -6,6 +6,7 @@ Nvim by running `:help lspconfig-all`.
 
 - [ada_ls](#ada_ls)
 - [agda_ls](#agda_ls)
+- [agentscript](#agentscript)
 - [aiken](#aiken)
 - [air](#air)
 - [alloy_ls](#alloy_ls)
@@ -15,11 +16,13 @@ Nvim by running `:help lspconfig-all`.
 - [antlersls](#antlersls)
 - [apex_ls](#apex_ls)
 - [arduino_language_server](#arduino_language_server)
+- [armls](#armls)
 - [asm_lsp](#asm_lsp)
 - [ast_grep](#ast_grep)
 - [astro](#astro)
 - [atlas](#atlas)
 - [atopile](#atopile)
+- [autocorrect](#autocorrect)
 - [autohotkey_lsp](#autohotkey_lsp)
 - [autotools_ls](#autotools_ls)
 - [awk_ls](#awk_ls)
@@ -51,6 +54,7 @@ Nvim by running `:help lspconfig-all`.
 - [circom-lsp](#circom-lsp)
 - [clangd](#clangd)
 - [clarinet](#clarinet)
+- [clice](#clice)
 - [clojure_lsp](#clojure_lsp)
 - [cmake](#cmake)
 - [cobol_ls](#cobol_ls)
@@ -59,6 +63,7 @@ Nvim by running `:help lspconfig-all`.
 - [contextive](#contextive)
 - [copilot](#copilot)
 - [coq_lsp](#coq_lsp)
+- [cqlls](#cqlls)
 - [crystalline](#crystalline)
 - [csharp_ls](#csharp_ls)
 - [cspell_ls](#cspell_ls)
@@ -107,6 +112,7 @@ Nvim by running `:help lspconfig-all`.
 - [eslint](#eslint)
 - [expert](#expert)
 - [facility_language_server](#facility_language_server)
+- [fallow](#fallow)
 - [fennel_language_server](#fennel_language_server)
 - [fennel_ls](#fennel_ls)
 - [fish_lsp](#fish_lsp)
@@ -163,7 +169,9 @@ Nvim by running `:help lspconfig-all`.
 - [java_language_server](#java_language_server)
 - [jdtls](#jdtls)
 - [jedi_language_server](#jedi_language_server)
+- [jetls](#jetls)
 - [jinja_lsp](#jinja_lsp)
+- [jls](#jls)
 - [jqls](#jqls)
 - [jsonls](#jsonls)
 - [jsonnet_ls](#jsonnet_ls)
@@ -171,11 +179,13 @@ Nvim by running `:help lspconfig-all`.
 - [just](#just)
 - [kakehashi](#kakehashi)
 - [kcl](#kcl)
+- [kdl_lsp](#kdl_lsp)
 - [koka](#koka)
 - [kotlin_language_server](#kotlin_language_server)
 - [kotlin_lsp](#kotlin_lsp)
 - [kulala_ls](#kulala_ls)
 - [laravel_ls](#laravel_ls)
+- [laravel_lsp](#laravel_lsp)
 - [lean3ls](#lean3ls)
 - [lelwel_ls](#lelwel_ls)
 - [lemminx](#lemminx)
@@ -194,6 +204,7 @@ Nvim by running `:help lspconfig-all`.
 - [mdx_analyzer](#mdx_analyzer)
 - [mesonlsp](#mesonlsp)
 - [metals](#metals)
+- [microcad_lsp](#microcad_lsp)
 - [millet](#millet)
 - [mint](#mint)
 - [mlir_lsp_server](#mlir_lsp_server)
@@ -203,6 +214,7 @@ Nvim by running `:help lspconfig-all`.
 - [motoko_lsp](#motoko_lsp)
 - [move_analyzer](#move_analyzer)
 - [mpls](#mpls)
+- [ms_terraform_lsp](#ms_terraform_lsp)
 - [msbuild_project_tools_server](#msbuild_project_tools_server)
 - [muon](#muon)
 - [mutt_ls](#mutt_ls)
@@ -238,10 +250,12 @@ Nvim by running `:help lspconfig-all`.
 - [perlpls](#perlpls)
 - [pest_ls](#pest_ls)
 - [phan](#phan)
+- [php_lsp](#php_lsp)
 - [phpactor](#phpactor)
 - [phpantom_lsp](#phpantom_lsp)
 - [phptools](#phptools)
 - [pico8_ls](#pico8_ls)
+- [pkl](#pkl)
 - [please](#please)
 - [pli](#pli)
 - [pony_language_server](#pony_language_server)
@@ -262,6 +276,7 @@ Nvim by running `:help lspconfig-all`.
 - [pyre](#pyre)
 - [pyrefly](#pyrefly)
 - [pyright](#pyright)
+- [pytest_language_server](#pytest_language_server)
 - [qmlls](#qmlls)
 - [quick_lint_js](#quick_lint_js)
 - [r_language_server](#r_language_server)
@@ -272,7 +287,6 @@ Nvim by running `:help lspconfig-all`.
 - [regols](#regols)
 - [remark_ls](#remark_ls)
 - [rescriptls](#rescriptls)
-- [rls](#rls)
 - [rnix](#rnix)
 - [robotcode](#robotcode)
 - [robotframework_ls](#robotframework_ls)
@@ -287,6 +301,7 @@ Nvim by running `:help lspconfig-all`.
 - [rumdl](#rumdl)
 - [rune_languageserver](#rune_languageserver)
 - [rust_analyzer](#rust_analyzer)
+- [rust_glancer](#rust_glancer)
 - [salt_ls](#salt_ls)
 - [scheme_langserver](#scheme_langserver)
 - [scry](#scry)
@@ -295,6 +310,7 @@ Nvim by running `:help lspconfig-all`.
 - [shopify_theme_ls](#shopify_theme_ls)
 - [shuck](#shuck)
 - [sixtyfps](#sixtyfps)
+- [slang_server](#slang_server)
 - [slangd](#slangd)
 - [slint_lsp](#slint_lsp)
 - [smarty_ls](#smarty_ls)
@@ -331,7 +347,9 @@ Nvim by running `:help lspconfig-all`.
 - [svlangserver](#svlangserver)
 - [svls](#svls)
 - [swift_mesonls](#swift_mesonls)
+- [symfony_lsp](#symfony_lsp)
 - [syntax_tree](#syntax_tree)
+- [sysml_lsp](#sysml_lsp)
 - [systemd_ls](#systemd_ls)
 - [systemd_lsp](#systemd_lsp)
 - [tabby_ml](#tabby_ml)
@@ -344,6 +362,7 @@ Nvim by running `:help lspconfig-all`.
 - [termux_language_server](#termux_language_server)
 - [terraform_lsp](#terraform_lsp)
 - [terraformls](#terraformls)
+- [terragrunt_ls](#terragrunt_ls)
 - [texlab](#texlab)
 - [textlsp](#textlsp)
 - [tflint](#tflint)
@@ -355,6 +374,7 @@ Nvim by running `:help lspconfig-all`.
 - [tombi](#tombi)
 - [ts_ls](#ts_ls)
 - [ts_query_ls](#ts_query_ls)
+- [tsc](#tsc)
 - [tsgo](#tsgo)
 - [tsp_server](#tsp_server)
 - [ttags](#ttags)
@@ -393,6 +413,7 @@ Nvim by running `:help lspconfig-all`.
 - [wasm_language_tools](#wasm_language_tools)
 - [wc_language_server](#wc_language_server)
 - [wgsl_analyzer](#wgsl_analyzer)
+- [wolfram_lsp](#wolfram_lsp)
 - [yamlls](#yamlls)
 - [yang_lsp](#yang_lsp)
 - [yls](#yls)
@@ -462,6 +483,41 @@ Default config:
   { "agda" }
   ```
 - `root_dir`: [../lsp/agda_ls.lua:10](../lsp/agda_ls.lua#L10)
+
+---
+
+## agentscript
+
+https://github.com/salesforce/agentscript
+
+Language server for Agent Script, Salesforce's open agent specification
+language for `*.agent` files. Install with
+`npm install -g @sf-agentscript/lsp-server`.
+
+Neovim does not detect the `agentscript` filetype by default:
+
+```lua
+vim.filetype.add({ extension = { agent = 'agentscript' } })
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('agentscript')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "agentscript-lsp", "--stdio" }
+  ```
+- `filetypes` :
+  ```lua
+  { "agentscript" }
+  ```
+- `root_markers` :
+  ```lua
+  { "package.json", ".git" }
+  ```
 
 ---
 
@@ -611,7 +667,7 @@ Default config:
 
 ## angularls
 
-https://github.com/angular/vscode-ng-language-service
+https://github.com/angular/angular/tree/main/vscode-ng-language-service
 `angular-language-server` can be installed via npm `npm install -g @angular/language-server`.
 
 ```lua
@@ -879,6 +935,51 @@ Default config:
 
 ---
 
+## armls
+
+https://github.com/arm/armls
+
+ArmLS is a language server for Arm Assembly.
+
+It supports A32 and A64 assembly and provides hover documentation,
+completion, diagnostics, document symbols, go-to-definition, and
+semantic highlighting.
+
+ArmLS can be installed from the Arm Assembly Support extension on
+Open VSX or the Visual Studio Marketplace.
+
+The internal diagnostics engine is currently alpha quality. Arm
+recommends disabling some operand diagnostics by default and using
+clang-powered diagnostics when appropriate.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('armls')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "armls" }
+  ```
+- `filetypes` :
+  ```lua
+  { "asm" }
+  ```
+- `settings` :
+  ```lua
+  {
+    armls = {
+      diagnostics = {
+        disableCategories = { "invalidOperand", "tooManyOperands", "tooFewOperands" },
+        enable = true
+      }
+    }
+  }
+  ```
+
+---
+
 ## asm_lsp
 
 https://github.com/bergercookie/asm-lsp
@@ -931,7 +1032,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "bash", "c", "cpp", "cs", "css", "elixir", "go", "haskell", "html", "java", "javascript", "javascriptreact", "json", "kotlin", "lua", "nix", "php", "python", "ruby", "rust", "scala", "solidity", "swift", "typescript", "typescriptreact", "yaml" }
+  { "bash", "c", "cpp", "cs", "css", "elixir", "go", "haskell", "html", "java", "javascript", "javascriptreact", "json", "kotlin", "lua", "nix", "php", "python", "ruby", "rust", "scala", "sh", "solidity", "swift", "typescript", "typescriptreact", "yaml" }
   ```
 - `reuse_client`: [../lsp/ast_grep.lua:12](../lsp/ast_grep.lua#L12)
 - `root_markers` :
@@ -944,7 +1045,7 @@ Default config:
 
 ## astro
 
-https://github.com/withastro/language-tools/tree/main/packages/language-server
+https://github.com/withastro/astro/tree/main/packages/language-tools/language-server
 
 `astro-ls` can be installed via `npm`:
 ```sh
@@ -987,14 +1088,47 @@ You will need to manually pass the typescript SDK path. Here is an example of a 
 ```
 The path can also be passed via a variable, like `vim.g.tsdk = "${pkgs.typescript}/lib/node_modules/typescript/lib"` and then used in the Lua Neovim config.
 
+WARNING: TypeScript 7.x dropped `tsserverlibrary.js` from its npm package, so
+`typescript.tsdk` cannot resolve from a local or global TS 7.x install. Pin to
+TS `<= 6.x` (e.g. `npm install -g typescript@~6`) for the LSP to start.
+
+For a globally-installed TS (resolved at runtime, unlike the Nix example where the
+path is known at build time), look up the workspace-local TS first via
+`util.get_typescript_server_path`, then fall back to `npm root -g`:
+
+```lua
+vim.lsp.config('astro', {
+  before_init = function(_, config)
+    local util = require('lspconfig.util')
+    local tsdk = util.get_typescript_server_path(config.root_dir)
+    if tsdk == '' then
+      local npm_root = vim.fn.systemlist('npm root -g')
+      if vim.v.shell_error == 0 and npm_root[1] then
+        tsdk = npm_root[1] .. '/typescript/lib'
+      end
+    end
+    config.init_options = config.init_options or {}
+    config.init_options.typescript = config.init_options.typescript or {}
+    config.init_options.typescript.tsdk = tsdk
+  end,
+})
+vim.lsp.enable('astro')
+```
+
+For other package managers, replace `npm root -g` with:
+
+- pnpm: `pnpm root -g`
+- yarn classic: `yarn global dir` .. `/node_modules`
+- yarn berry (>=2): globals unsupported — use a workspace-local TS instead
+
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('astro')
 ```
 
 Default config:
-- `before_init`: [../lsp/astro.lua:49](../lsp/astro.lua#L49)
-- `cmd`: [../lsp/astro.lua:49](../lsp/astro.lua#L49)
+- `before_init`: [../lsp/astro.lua:82](../lsp/astro.lua#L82)
+- `cmd`: [../lsp/astro.lua:82](../lsp/astro.lua#L82)
 - `filetypes` :
   ```lua
   { "astro" }
@@ -1115,6 +1249,37 @@ Default config:
 - `root_markers` :
   ```lua
   { "ato.yaml", ".ato", ".git" }
+  ```
+
+---
+
+## autocorrect
+
+https://github.com/huacnlee/autocorrect
+
+AutoCorrect checks and fixes spacing, punctuation, and spelling between CJK (Chinese, Japanese, Korean) and English
+text. It checks the strings and comments of source files, and the full text of Markdown and plain text files.
+
+`autocorrect` can be installed with Homebrew:
+```sh
+brew install autocorrect
+```
+
+Or downloaded from the [GitHub releases page](https://github.com/huacnlee/autocorrect/releases).
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('autocorrect')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "autocorrect", "server" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".autocorrectrc", ".autocorrectignore", ".git" }
   ```
 
 ---
@@ -1397,6 +1562,9 @@ https://detachhead.github.io/basedpyright
 
 `basedpyright`, a static type checker and language server for python
 
+Tagged hints are disabled by default. See Pyright for more details.
+Set `basedpyright.disableTaggedHints = false` to re-enable.
+
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('basedpyright')
@@ -1411,7 +1579,7 @@ Default config:
   ```lua
   { "python" }
   ```
-- `on_attach`: [../lsp/basedpyright.lua:25](../lsp/basedpyright.lua#L25)
+- `on_attach`: [../lsp/basedpyright.lua:28](../lsp/basedpyright.lua#L28)
 - `root_markers` :
   ```lua
   { "pyrightconfig.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" }
@@ -1423,7 +1591,8 @@ Default config:
       analysis = {
         autoSearchPaths = true,
         diagnosticMode = "openFilesOnly"
-      }
+      },
+      disableTaggedHints = true
     }
   }
   ```
@@ -2234,7 +2403,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "c", "cpp", "objc", "objcpp", "cuda" }
+  { "c", "c.doxygen", "cpp", "cpp.doxygen", "objc", "objcpp", "cuda" }
   ```
 - `get_language_id`: [../lsp/clangd.lua:65](../lsp/clangd.lua#L65)
 - `on_attach`: [../lsp/clangd.lua:65](../lsp/clangd.lua#L65)
@@ -2269,6 +2438,43 @@ Default config:
 - `root_markers` :
   ```lua
   { "Clarinet.toml" }
+  ```
+
+---
+
+## clice
+
+https://github.com/clice-io/clice
+Clice is a next-generation language server for modern C++, focused on performance and code intelligence
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('clice')
+```
+
+Default config:
+- `capabilities` :
+  ```lua
+  {
+    offsetEncoding = { "utf-8" },
+    textDocument = {
+      completion = {
+        editsNearCursor = true
+      }
+    }
+  }
+  ```
+- `cmd` :
+  ```lua
+  { "clice", "serve" }
+  ```
+- `filetypes` :
+  ```lua
+  { "c", "cpp" }
+  ```
+- `root_markers` :
+  ```lua
+  { "clice.toml", ".clang-tidy", ".clang-format", "compile_commands.json", "compile_flags.txt", "configure.ac", ".git" }
   ```
 
 ---
@@ -2552,6 +2758,40 @@ Default config:
 - `root_markers` :
   ```lua
   { "_CoqProject", ".git" }
+  ```
+
+---
+
+## cqlls
+
+https://github.com/Akzestia/cqlls
+
+Install via cargo:
+```sh
+cargo install cqlls
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('cqlls')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "cqlls" }
+  ```
+- `filetypes` :
+  ```lua
+  { "cql", "cqlang" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".cqlls", ".git" }
+  ```
+- `settings` :
+  ```lua
+  {}
   ```
 
 ---
@@ -3527,7 +3767,7 @@ Default config:
 
 https://github.com/docker/docker-language-server
 
-`docker-langserver-server` can be installed via `go`:
+`docker-language-server` can be installed via `go`:
 ```sh
 go install github.com/docker/docker-language-server/cmd/docker-language-server@latest
 ```
@@ -3544,7 +3784,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "dockerfile", "yaml.docker-compose" }
+  { "dockerfile", "yaml.docker-compose", "hcl.docker-bake" }
   ```
 - `get_language_id`: [../lsp/docker_language_server.lua:11](../lsp/docker_language_server.lua#L11)
 - `root_markers` :
@@ -4134,7 +4374,7 @@ vim.lsp.config('emmylua_ls', {
           -- For LSP Settings Type Annotations: https://github.com/neovim/nvim-lspconfig#lsp-settings-type-annotations
           vim.api.nvim_get_runtime_file('lua/lspconfig', false)[1],
         },
-        -- Or pull in all of 'runtimepath'. May be slower! https://github.com/neovim/nvim-lspconfig/issues/3189
+        -- Or pull in all of 'runtimepath'. May be slower!
         -- library = vim.api.nvim_get_runtime_file('', true),
       },
     },
@@ -4163,11 +4403,13 @@ Default config:
 - `settings` :
   ```lua
   {
-    codeLens = {
-      enable = true
-    },
-    hint = {
-      enable = true
+    emmylua = {
+      codeLens = {
+        enable = true
+      },
+      hint = {
+        enable = true
+      }
     }
   }
   ```
@@ -4214,45 +4456,37 @@ Default config:
 https://github.com/swyddfa/esbonio
 
 Esbonio is a language server for [Sphinx](https://www.sphinx-doc.org/en/master/) documentation projects.
-The language server can be installed via pip
+The language server can be installed as a standalone tool with uv or pipx.
 
 ```
-pip install esbonio
+uv tool install esbonio
 ```
 
-Since Sphinx is highly extensible you will get best results if you install the language server in the same
-Python environment as the one used to build your documentation. To ensure that the correct Python environment
-is picked up, you can either launch `nvim` with the correct environment activated.
+Configure the Python environment and Sphinx build command for each project in `pyproject.toml`.
 
-```
-source env/bin/activate
-nvim
+```toml
+[tool.esbonio.sphinx]
+pythonCommand = ["uv", "run", "python"]
+buildArguments = ["-M", "dirhtml", ".", "${defaultBuildDir}"]
 ```
 
-Or you can modify the default `cmd` to include the full path to the Python interpreter.
+The same options can be supplied through LSP settings if a project does not use `pyproject.toml`.
 
 ```lua
 vim.lsp.config('esbonio', {
-  cmd = { '/path/to/virtualenv/bin/python', '-m', 'esbonio.server' }
-})
-```
-
-Esbonio supports a number of config values passed as `init_options` on startup, for example.
-
-```lua
-vim.lsp.config('esbonio', {
-  init_options = {
-    server = {
-      logLevel = "debug"
+  settings = {
+    esbonio = {
+      sphinx = {
+        pythonCommand = { 'uv', 'run', 'python' },
+        buildCommand = { 'sphinx-build', '-M', 'dirhtml', '.', '${defaultBuildDir}' },
+      },
     },
-    sphinx = {
-      confDir = "/path/to/docs",
-      srcDir = "${confDir}/../docs-src"
-    }
+  },
 })
 ```
 
-A full list and explanation of the available options can be found [here](https://docs.esbon.io/en/esbonio-language-server-v0.16.4/lsp/getting-started.html?editor=neovim-lspconfig#configuration)
+See the [Esbonio documentation](https://docs.esbon.io/en/release/integrating/howto/nvim.html)
+for the full configuration reference and additional Neovim integration examples.
 
 Snippet to enable the language server:
 ```lua
@@ -4262,7 +4496,7 @@ vim.lsp.enable('esbonio')
 Default config:
 - `cmd` :
   ```lua
-  { "python3", "-m", "esbonio.server" }
+  { "esbonio", "server" }
   ```
 - `filetypes` :
   ```lua
@@ -4270,7 +4504,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { ".git" }
+  { "conf.py", ".git" }
   ```
 
 ---
@@ -4446,6 +4680,34 @@ Default config:
 - `root_markers` :
   ```lua
   { ".git" }
+  ```
+
+---
+
+## fallow
+
+https://github.com/fallow-rs/fallow
+
+Codebase intelligence for TypeScript and JavaScript.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('fallow')
+```
+
+Default config:
+- `cmd`: [../lsp/fallow.lua:8](../lsp/fallow.lua#L8)
+- `filetypes` :
+  ```lua
+  { "javascript", "typescript", "javascriptreact", "typescriptreact" }
+  ```
+- `init_options` :
+  ```lua
+  {}
+  ```
+- `root_markers` :
+  ```lua
+  { ".fallowrc.json", ".git" }
   ```
 
 ---
@@ -5177,7 +5439,7 @@ vim.lsp.enable('gitlab_duo')
 Default config:
 - `cmd` :
   ```lua
-  { "npx", "--registry=https://gitlab.com/api/v4/packages/npm/", "@gitlab-org/gitlab-lsp", "--stdio" }
+  { "npx", "--@gitlab-org:registry=https://gitlab.com/api/v4/packages/npm/", "@gitlab-org/gitlab-lsp", "--stdio" }
   ```
 - `filetypes` :
   ```lua
@@ -5543,6 +5805,22 @@ https://github.com/golang/tools/tree/master/gopls
 
 Google's lsp server for golang.
 
+[Settings documentation](https://go.dev/gopls/settings)
+
+NOTE: since v0.22.0 gopls no longer advertises semantic tokens to clients
+by default. To maintain previous behavior, semantic tokens are enabled on client side.
+To disable this feature, set `semanticTokens` option to `false`.
+
+```lua
+  vim.lsp.config('gopls', {
+    settings = {
+      gopls = {
+        semanticTokens = false
+      }
+    }
+  })
+```
+
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('gopls')
@@ -5557,7 +5835,15 @@ Default config:
   ```lua
   { "go", "gomod", "gowork", "gotmpl" }
   ```
-- `root_dir`: [../lsp/gopls.lua:89](../lsp/gopls.lua#L89)
+- `root_dir`: [../lsp/gopls.lua:105](../lsp/gopls.lua#L105)
+- `settings` :
+  ```lua
+  {
+    gopls = {
+      semanticTokens = true
+    }
+  }
+  ```
 
 ---
 
@@ -5807,7 +6093,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "asciidoc", "c", "cpp", "cs", "gitcommit", "go", "html", "java", "javascript", "lua", "markdown", "nix", "python", "ruby", "rust", "swift", "tex", "toml", "typescript", "typescriptreact", "haskell", "cmake", "typst", "php", "dart", "clojure", "sh" }
+  { "asciidoc", "c", "cpp", "cs", "gitcommit", "go", "html", "java", "javascript", "jjdescription", "lua", "markdown", "nix", "python", "ruby", "rust", "swift", "tex", "toml", "typescript", "typescriptreact", "haskell", "cmake", "typst", "php", "dart", "clojure", "sh" }
   ```
 - `root_markers` :
   ```lua
@@ -5944,10 +6230,7 @@ vim.lsp.enable('hhvm')
 ```
 
 Default config:
-- `cmd` :
-  ```lua
-  { "hh_client", "lsp" }
-  ```
+- `cmd`: [../lsp/hhvm.lua:10](../lsp/hhvm.lua#L10)
 - `filetypes` :
   ```lua
   { "php", "hack" }
@@ -6556,6 +6839,37 @@ Default config:
 
 ---
 
+## jetls
+
+https://github.com/aviatesk/JETLS.jl
+
+For JETLS installation: Use the Julia Apps helper:
+```sh
+julia -e 'using Pkg; Pkg.Apps.add(; url="https://github.com/aviatesk/JETLS.jl", rev="release")'
+```
+To update it, run the same command again
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('jetls')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "jetls", "serve" }
+  ```
+- `filetypes` :
+  ```lua
+  { "julia" }
+  ```
+- `root_markers` :
+  ```lua
+  { "Project.toml" }
+  ```
+
+---
+
 ## jinja_lsp
 
 jinja-lsp enhances minijinja development experience by providing Helix/Nvim users with advanced features such as autocomplete, syntax highlighting, hover, goto definition, code actions and linting.
@@ -6593,6 +6907,45 @@ Default config:
 - `root_markers` :
   ```lua
   { ".git" }
+  ```
+
+---
+
+## jls
+
+https://github.com/idelice/jls
+
+A Java language server built on the Java compiler API, optimized for Neovim.
+Supports diagnostics, completion, go-to-definition, hover, find references,
+document highlights, inlay hints, code actions, rename, and Lombok.
+
+Install via mason.nvim (recommended):
+  :MasonInstall jls
+
+Or using the nvim-jls plugin which provides a managed installer:
+  https://github.com/idelice/nvim-jls
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('jls')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "jls" }
+  ```
+- `filetypes` :
+  ```lua
+  { "java" }
+  ```
+- `root_markers` :
+  ```lua
+  { "pom.xml", "build.gradle", "build.gradle.kts", "settings.gradle", "settings.gradle.kts", "WORKSPACE", "WORKSPACE.bazel", ".java-version" }
+  ```
+- `settings` :
+  ```lua
+  {}
   ```
 
 ---
@@ -6717,14 +7070,14 @@ Default config:
 
 ## julials
 
-https://github.com/julia-vscode/julia-vscode
+https://github.com/julia-vscode/LanguageServer.jl/
 
-LanguageServer.jl, SymbolServer.jl and StaticLint.jl can be installed with `julia` and `Pkg`:
+LanguageServer.jl can be installed with `julia` and `Pkg`:
 ```sh
-julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("LanguageServer"); Pkg.add("SymbolServer"); Pkg.add("StaticLint")'
+julia --project=~/.julia/environments/nvim-lspconfig -e 'using Pkg; Pkg.add("LanguageServer")'
 ```
 where `~/.julia/environments/nvim-lspconfig` is the location where
-the default configuration expects LanguageServer.jl, SymbolServer.jl and StaticLint.jl to be installed.
+the default configuration expects LanguageServer.jl to be installed.
 
 To update an existing install, use the following command:
 ```sh
@@ -6753,13 +7106,13 @@ vim.lsp.enable('julials')
 Default config:
 - `cmd` :
   ```lua
-  { "julia", "--startup-file=no", "--history-file=no", "-e", '    # Load LanguageServer.jl: attempt to load from ~/.julia/environments/nvim-lspconfig\n    # with the regular load path as a fallback\n    ls_install_path = joinpath(\n        get(DEPOT_PATH, 1, joinpath(homedir(), ".julia")),\n        "environments", "nvim-lspconfig"\n    )\n    pushfirst!(LOAD_PATH, ls_install_path)\n    using LanguageServer, SymbolServer, StaticLint\n    popfirst!(LOAD_PATH)\n    depot_path = get(ENV, "JULIA_DEPOT_PATH", "")\n    project_path = let\n        dirname(something(\n            ## 1. Finds an explicitly set project (JULIA_PROJECT)\n            Base.load_path_expand((\n                p = get(ENV, "JULIA_PROJECT", nothing);\n                p === nothing ? nothing : isempty(p) ? nothing : p\n            )),\n            ## 2. Look for a Project.toml file in the current working directory,\n            ##    or parent directories, with $HOME as an upper boundary\n            Base.current_project(),\n            ## 3. First entry in the load path\n            get(Base.load_path(), 1, nothing),\n            ## 4. Fallback to default global environment,\n            ##    this is more or less unreachable\n            Base.load_path_expand("@v#.#"),\n        ))\n    end\n    @info "Running language server" VERSION pwd() project_path depot_path\n    server = LanguageServer.LanguageServerInstance(stdin, stdout, project_path, depot_path)\n    server.runlinter = true\n    run(server)\n  ' }
+  { "julia", "--startup-file=no", "--history-file=no", "-e", '    # Load LanguageServer.jl: attempt to load from ~/.julia/environments/nvim-lspconfig\n    # with the regular load path as a fallback\n    ls_install_path = joinpath(\n        get(DEPOT_PATH, 1, joinpath(homedir(), ".julia")),\n        "environments", "nvim-lspconfig"\n    )\n    pushfirst!(LOAD_PATH, ls_install_path)\n    using LanguageServer\n    popfirst!(LOAD_PATH)\n    @info "Running language server" VERSION pwd()\n    LanguageServer.runserver()\n  ' }
   ```
 - `filetypes` :
   ```lua
   { "julia" }
   ```
-- `on_attach`: [../lsp/julials.lua:127](../lsp/julials.lua#L127)
+- `on_attach`: [../lsp/julials.lua:107](../lsp/julials.lua#L107)
 - `root_markers` :
   ```lua
   { "Project.toml", "JuliaProject.toml" }
@@ -6866,6 +7219,33 @@ Default config:
 - `filetypes` :
   ```lua
   { "kcl" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
+  ```
+
+---
+
+## kdl_lsp
+
+https://github.com/kdl-org/kdl-rs/tree/main/tools/kdl-lsp
+
+Language server for the KDL document language.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('kdl_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "kdl-lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "kdl" }
   ```
 - `root_markers` :
   ```lua
@@ -7023,6 +7403,38 @@ Default config:
   ```lua
   { "artisan" }
   ```
+
+---
+
+## laravel_lsp
+
+https://github.com/laravel/lsp
+
+Laravel LSP provides framework-aware editor features for Laravel applications.
+
+Install Laravel LSP globally with Composer:
+
+```sh
+composer global require laravel/lsp
+```
+
+Ensure Composer's global bin directory is on `$PATH`.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('laravel_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "laravel-lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "php", "blade" }
+  ```
+- `root_dir`: [../lsp/laravel_lsp.lua:16](../lsp/laravel_lsp.lua#L16)
 
 ---
 
@@ -7780,6 +8192,51 @@ Default config:
 
 ---
 
+## microcad_lsp
+
+https://codeberg.org/microcad/microcad/src/branch/main/crates/lsp
+
+An LSP for the µcad model description language
+
+Install with
+```sh
+cargo install microcad-lsp
+```
+Neovim does not detect µcad filetype automatically, so you will need to add the following to your
+
+```lua
+vim.filetype.add {
+  extension = {
+    µcad = 'microcad',
+  },
+}
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('microcad_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "microcad-lsp", "--stdio" }
+  ```
+- `filetypes` :
+  ```lua
+  { "microcad" }
+  ```
+- `name` :
+  ```lua
+  "microcad_lsp"
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
+  ```
+
+---
+
 ## millet
 
 https://github.com/azdavis/millet
@@ -7954,7 +8411,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { ".git" }
+  { { "pixi.toml", "pixi.lock" }, { ".git" } }
   ```
 
 ---
@@ -8051,6 +8508,41 @@ Default config:
 - `root_markers` :
   ```lua
   { ".marksman.toml", ".git" }
+  ```
+
+---
+
+## ms_terraform_lsp
+
+https://github.com/Azure/ms-terraform-lsp
+
+Microsoft Terraform Providers Language Server. Provides completion, hover
+documentation and schema validation for the `azapi`, `azurerm` and `msgraph`
+providers, and for Azure Verified Modules.
+
+Only covers Microsoft providers, so it is intended to run alongside
+[terraformls](#terraformls).
+
+Download a released binary from
+https://github.com/Azure/ms-terraform-lsp/releases.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('ms_terraform_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "ms-terraform-lsp", "serve" }
+  ```
+- `filetypes` :
+  ```lua
+  { "terraform" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".terraform", ".git" }
   ```
 
 ---
@@ -8710,7 +9202,7 @@ Default config:
   ```lua
   { "odin" }
   ```
-- `root_dir`: [../lsp/ols.lua:10](../lsp/ols.lua#L10)
+- `root_dir`: [../lsp/ols.lua:46](../lsp/ols.lua#L46)
 
 ---
 
@@ -8774,7 +9266,7 @@ Default config:
 
 https://github.com/Galarius/opencl-language-server
 
-Build instructions can be found [here](https://github.com/Galarius/opencl-language-server/blob/main/_dev/build.md).
+Build instructions can be found [here](https://github.com/Galarius/opencl-language-server/blob/main/DEV.md).
 
 Prebuilt binaries are available for Linux, macOS and Windows [here](https://github.com/Galarius/opencl-language-server/releases).
 
@@ -8942,10 +9434,9 @@ Default config:
 - `cmd`: [../lsp/oxfmt.lua:19](../lsp/oxfmt.lua#L19)
 - `filetypes` :
   ```lua
-  { "javascript", "javascriptreact", "typescript", "typescriptreact", "toml", "json", "jsonc", "json5", "yaml", "html", "vue", "handlebars", "css", "scss", "less", "graphql", "markdown" }
+  { "javascript", "javascriptreact", "typescript", "typescriptreact", "toml", "json", "jsonc", "json5", "yaml", "html", "vue", "handlebars", "css", "scss", "less", "graphql", "markdown", "svelte" }
   ```
 - `root_dir`: [../lsp/oxfmt.lua:19](../lsp/oxfmt.lua#L19)
-- `workspace_required` : `true`
 
 ---
 
@@ -8989,7 +9480,6 @@ Default config:
   ```lua
   {}
   ```
-- `workspace_required` : `true`
 
 ---
 
@@ -9299,6 +9789,37 @@ Default config:
 
 ---
 
+## php_lsp
+
+https://github.com/jorgsowa/php-lsp
+
+A high-performance PHP language server written in Rust.
+
+Installation: `cargo install php-lsp`, or download a pre-built binary from
+https://github.com/jorgsowa/php-lsp/releases
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('php_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "php-lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "php" }
+  ```
+- `root_markers` :
+  ```lua
+  { "composer.json", ".git" }
+  ```
+- `workspace_required` : `true`
+
+---
+
 ## phpactor
 
 https://github.com/phpactor/phpactor
@@ -9345,7 +9866,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "php" }
+  { "php", "blade" }
   ```
 - `root_markers` :
   ```lua
@@ -9422,6 +9943,40 @@ Default config:
 - `settings` :
   ```lua
   {}
+  ```
+
+---
+
+## pkl
+
+https://github.com/apple/pkl-lsp
+
+Language server for [Pkl](https://pkl-lang.org/), a configuration language by Apple.
+
+`pkl-lsp` can be installed via Homebrew:
+```sh
+brew install pkl
+```
+
+Or downloaded from the [GitHub releases page](https://github.com/apple/pkl/releases).
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('pkl')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "pkl-lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "pkl", "pcf" }
+  ```
+- `root_markers` :
+  ```lua
+  { "PklProject", ".git" }
   ```
 
 ---
@@ -9621,11 +10176,11 @@ Language server for PowerShell.
 To install, download and extract PowerShellEditorServices.zip
 from the [releases](https://github.com/PowerShell/PowerShellEditorServices/releases).
 To configure the language server, set the property `bundle_path` to the root
-of the extracted PowerShellEditorServices.zip.
+of the extracted PowerShellEditorServices.zip, e.g. `c:/w/modules`
 
 ```lua
 vim.lsp.config('powershell_es', {
-  bundle_path = 'c:/w/PowerShellEditorServices',
+  bundle_path = 'c:/w/modules',
 })
 ```
 
@@ -9633,12 +10188,22 @@ By default the language server is started in `pwsh` (PowerShell Core). This can 
 
 ```lua
 vim.lsp.config('powershell_es', {
-  bundle_path = 'c:/w/PowerShellEditorServices',
+  bundle_path = 'c:/w/modules',
   shell = 'powershell.exe',
 })
 ```
 
 Note that the execution policy needs to be set to `Unrestricted` for the languageserver run under PowerShell
+
+By default, profile loading is disabled (`enableProfileLoading = false`) since the
+language server runs as a background process, not an interactive session, and a
+profile that writes to stdout can corrupt the LSP handshake. Override if needed:
+
+```lua
+vim.lsp.config('powershell_es', {
+  init_options = { enableProfileLoading = true },
+})
+```
 
 If necessary, specific `cmd` can be defined instead of `bundle_path`.
 See [PowerShellEditorServices](https://github.com/PowerShell/PowerShellEditorServices#standard-input-and-output)
@@ -9656,10 +10221,16 @@ vim.lsp.enable('powershell_es')
 ```
 
 Default config:
-- `cmd`: [../lsp/powershell_es.lua:40](../lsp/powershell_es.lua#L40)
+- `cmd`: [../lsp/powershell_es.lua:95](../lsp/powershell_es.lua#L95)
 - `filetypes` :
   ```lua
   { "ps1" }
+  ```
+- `init_options` :
+  ```lua
+  {
+    enableProfileLoading = false
+  }
   ```
 - `root_markers` :
   ```lua
@@ -10088,6 +10659,17 @@ https://github.com/microsoft/pyright
 
 `pyright`, a static type checker and language server for python
 
+Pyright marks unreachable, unreferenced and deprecated code with hint
+diagnostics. Nvim correctly reports them as regular diagnostics, but they
+are usually too noisy (https://github.com/neovim/neovim/issues/30444), so
+they are disabled by default. To re-enable:
+
+```lua
+vim.lsp.config('pyright', {
+  settings = { pyright = { disableTaggedHints = false } },
+})
+```
+
 Snippet to enable the language server:
 ```lua
 vim.lsp.enable('pyright')
@@ -10102,7 +10684,7 @@ Default config:
   ```lua
   { "python" }
   ```
-- `on_attach`: [../lsp/pyright.lua:25](../lsp/pyright.lua#L25)
+- `on_attach`: [../lsp/pyright.lua:36](../lsp/pyright.lua#L36)
 - `root_markers` :
   ```lua
   { "pyrightconfig.json", "pyproject.toml", "setup.py", "setup.cfg", "requirements.txt", "Pipfile", ".git" }
@@ -10110,6 +10692,9 @@ Default config:
 - `settings` :
   ```lua
   {
+    pyright = {
+      disableTaggedHints = true
+    },
     python = {
       analysis = {
         autoSearchPaths = true,
@@ -10122,6 +10707,44 @@ Default config:
 
 ---
 
+## pytest_language_server
+
+https://github.com/bellini666/pytest-language-server
+
+ `pytest-language-server`, a Language Server Protocol implementation for pytest.
+
+ Features:
+ - Go to definition for fixtures (local, conftest.py, and third-party plugins)
+ - Find references for fixtures across the test suite
+ - Hover documentation with fixture signatures, return types, and docstrings
+ - Code completion for available fixtures with hierarchy-aware suggestions
+ - Diagnostics for undeclared fixtures used in test bodies
+ - Code actions (quick fixes) to add missing fixture parameters
+ - Supports fixture overriding and pytest's fixture priority rules
+ - Character-position aware for self-referencing fixtures
+@type vim.lsp.Config
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('pytest_language_server')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "pytest-language-server" }
+  ```
+- `filetypes` :
+  ```lua
+  { "python" }
+  ```
+- `root_markers` :
+  ```lua
+  { "pytest.ini", "pyproject.toml", "setup.py", "setup.cfg", ".git" }
+  ```
+
+---
+
 ## qmlls
 
 https://doc.qt.io/qt-6/qtqml-tooling-qmlls.html
@@ -10129,6 +10752,11 @@ https://doc.qt.io/qt-6/qtqml-tooling-qmlls.html
 > QML Language Server is a tool shipped with Qt that helps you write code in your favorite (LSP-supporting) editor.
 
 Source in the [QtDeclarative repository](https://code.qt.io/cgit/qt/qtdeclarative.git/)
+
+Note: On some distros, the cmd of qmlls is `qmlls6`. You can override `cmd`:
+```lua
+vim.lsp.config('qmlls', { cmd = { 'qmlls6' } })
+```
 
 Snippet to enable the language server:
 ```lua
@@ -10485,7 +11113,7 @@ Default config:
       codeLens = true,
       incrementalTypechecking = {
         acrossFiles = true,
-        enabled = true
+        enable = true
       },
       inlayHints = {
         enable = true
@@ -10500,56 +11128,6 @@ Default config:
 - `settings` :
   ```lua
   {}
-  ```
-
----
-
-## rls
-
-https://github.com/rust-lang/rls
-
-rls, a language server for Rust
-
-See https://github.com/rust-lang/rls#setup to setup rls itself.
-See https://github.com/rust-lang/rls#configuration for rls-specific settings.
-All settings listed on the rls configuration section of the readme
-must be set under settings.rust as follows:
-
-```lua
-vim.lsp.config('rls', {
-  settings = {
-    rust = {
-      unstable_features = true,
-      build_on_save = false,
-      all_features = true,
-    },
-  },
-})
-```
-
-If you want to use rls for a particular build, eg nightly, set cmd as follows:
-
-```lua
-cmd = {"rustup", "run", "nightly", "rls"}
-```
-
-Snippet to enable the language server:
-```lua
-vim.lsp.enable('rls')
-```
-
-Default config:
-- `cmd` :
-  ```lua
-  { "rls" }
-  ```
-- `filetypes` :
-  ```lua
-  { "rust" }
-  ```
-- `root_markers` :
-  ```lua
-  { "Cargo.toml" }
   ```
 
 ---
@@ -10608,7 +11186,7 @@ Default config:
   ```
 - `filetypes` :
   ```lua
-  { "robot", "resource" }
+  { "robot" }
   ```
 - `get_language_id`: [../lsp/robotcode.lua:10](../lsp/robotcode.lua#L10)
 - `root_markers` :
@@ -10779,12 +11357,12 @@ Default config:
   ```lua
   "roslyn_ls"
   ```
-- `on_attach`: [../lsp/roslyn_ls.lua:149](../lsp/roslyn_ls.lua#L149)
+- `on_attach`: [../lsp/roslyn_ls.lua:156](../lsp/roslyn_ls.lua#L156)
 - `on_init` :
   ```lua
   { <function 1> }
   ```
-- `root_dir`: [../lsp/roslyn_ls.lua:149](../lsp/roslyn_ls.lua#L149)
+- `root_dir`: [../lsp/roslyn_ls.lua:156](../lsp/roslyn_ls.lua#L156)
 - `settings` :
   ```lua
   {
@@ -10935,7 +11513,7 @@ pip install ruff
 
 **Available in Ruff `v0.4.5` in beta and stabilized in Ruff `v0.5.3`.**
 
-This is the new built-in language server written in Rust. It supports the same feature set as `ruff-lsp`, but with superior performance and no installation required. Note that the `ruff-lsp` server will continue to be maintained until further notice.
+This is the new built-in language server written in Rust. It supports the same feature set as `ruff-lsp`, but with superior performance and no separate installation required.
 
 Server settings can be provided via:
 
@@ -10980,6 +11558,8 @@ Default config:
 
 https://github.com/astral-sh/ruff-lsp
 
+WARNING: `ruff-lsp` is now deprecated, LSP functionality is now built into `ruff` itself, consider setting up `ruff` instead.
+
 A Language Server Protocol implementation for Ruff, an extremely fast Python linter and code transformation tool, written in Rust. It can be installed via pip.
 
 ```sh
@@ -11013,6 +11593,7 @@ Default config:
   ```lua
   { "python" }
   ```
+- `on_init`: [../lsp/ruff_lsp.lua:27](../lsp/ruff_lsp.lua#L27)
 - `root_markers` :
   ```lua
   { "pyproject.toml", "ruff.toml", ".git" }
@@ -11108,7 +11689,7 @@ vim.lsp.enable('rust_analyzer')
 ```
 
 Default config:
-- `before_init`: [../lsp/rust_analyzer.lua:85](../lsp/rust_analyzer.lua#L85)
+- `before_init`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
 - `capabilities` :
   ```lua
   {
@@ -11128,8 +11709,8 @@ Default config:
   ```lua
   { "rust" }
   ```
-- `on_attach`: [../lsp/rust_analyzer.lua:85](../lsp/rust_analyzer.lua#L85)
-- `root_dir`: [../lsp/rust_analyzer.lua:85](../lsp/rust_analyzer.lua#L85)
+- `on_attach`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
+- `root_dir`: [../lsp/rust_analyzer.lua:89](../lsp/rust_analyzer.lua#L89)
 - `settings` :
   ```lua
   {
@@ -11166,6 +11747,63 @@ Default config:
     }
   }
   ```
+
+---
+
+## rust_glancer
+
+https://github.com/rust-glancer/rust-glancer
+
+`rust-glancer`, an incomplete-by-design Rust language server optimized for
+low memory usage and near-instant editor restarts.
+
+VS Code is currently the only officially supported editor; the project only
+publishes `.vsix` packages, so the `rust-glancer` binary must be built from
+source for use with Nvim:
+```sh
+git clone https://github.com/rust-glancer/rust-glancer
+cd rust-glancer
+cargo build --release -p rust-glancer
+# add target/release/ to $PATH, or point `cmd` at the built binary
+```
+`rust-src` is required regardless of editor:
+```sh
+rustup component add rust-src
+```
+
+Diagnostics (`cargo check`) are disabled by default; enable them via
+`diagnostics.onStartup` / `diagnostics.onSave` below.
+
+The server reads its configuration only from the LSP `initializationOptions`
+sent on startup (there is no `workspace/configuration` support), so options
+must be set via `init_options`, not `settings`:
+```lua
+vim.lsp.config('rust_glancer', {
+  init_options = {
+    diagnostics = {
+      onSave = true,
+    },
+  },
+})
+```
+See [configuration docs](https://rust-glancer.github.io/docs/usage/CONFIGURE.html) for the full
+set of options (`cfg`, `indexing`, `cargo`, `cache`, `diagnostics`).
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('rust_glancer')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "rust-glancer", "lsp" }
+  ```
+- `filetypes` :
+  ```lua
+  { "rust" }
+  ```
+- `root_dir`: [../lsp/rust_glancer.lua:41](../lsp/rust_glancer.lua#L41)
 
 ---
 
@@ -11409,6 +12047,38 @@ Default config:
 - `filetypes` :
   ```lua
   { "sixtyfps" }
+  ```
+
+---
+
+## slang_server
+
+https://github.com/hudson-trading/slang-server
+
+A SystemVerilog language server based on the Slang library.
+
+Release binaries can be downloaded from [here](https://github.com/hudson-trading/slang-server/releases)
+and placed in a directory on PATH.
+
+See [the docs](https://hudson-trading.github.io/slang-server/start/config/) for options.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('slang_server')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "slang-server" }
+  ```
+- `filetypes` :
+  ```lua
+  { "systemverilog", "verilog" }
+  ```
+- `root_markers` :
+  ```lua
+  { { ".git", ".slang" } }
   ```
 
 ---
@@ -12637,7 +13307,7 @@ Note: assuming that [ts_ls](#ts_ls) is setup, full JavaScript/TypeScript support
 
 `svelte-language-server` can be installed via `npm`:
 ```sh
-npm install -g svelte-language-server
+npm install [-g] svelte-language-server
 ```
 
 Snippet to enable the language server:
@@ -12646,10 +13316,7 @@ vim.lsp.enable('svelte')
 ```
 
 Default config:
-- `cmd` :
-  ```lua
-  { "svelteserver", "--stdio" }
-  ```
+- `cmd`: [../lsp/svelte.lua:13](../lsp/svelte.lua#L13)
 - `filetypes` :
   ```lua
   { "svelte" }
@@ -12788,6 +13455,88 @@ Default config:
 
 ---
 
+## symfony_lsp
+
+https://github.com/symfony/language-tools
+
+Symfony-aware completion, navigation, references, diagnostics, code actions,
+rename support and code lenses alongside a general PHP language server.
+
+Install the `symfony-lsp` executable from a release, then make it
+available on `PATH`.
+
+The server asks before executing application code for runtime indexing. Set
+`init_options.workspaceTrust` explicitly only for trusted workspaces.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('symfony_lsp')
+```
+
+Commands:
+- editor.action.showReferences
+
+Default config:
+- `capabilities` :
+  ```lua
+  {
+    workspace = {
+      didChangeWatchedFiles = {
+        dynamicRegistration = true
+      }
+    }
+  }
+  ```
+- `cmd` :
+  ```lua
+  { "symfony-lsp" }
+  ```
+- `commands` :
+  ```lua
+  {
+    ["editor.action.showReferences"] = <function 1>
+  }
+  ```
+- `filetypes` :
+  ```lua
+  { "php", "twig", "yaml", "json", "xml", "javascript", "typescript", "env" }
+  ```
+- `init_options` :
+  ```lua
+  {
+    consolePath = "bin/console",
+    containerProjectRoot = "",
+    debug = true,
+    environment = "dev",
+    phpCommand = { "php" },
+    projectRoots = {},
+    runtimeIndexing = true,
+    trace = "off"
+  }
+  ```
+- `root_markers` :
+  ```lua
+  { "composer.json", ".git" }
+  ```
+- `settings` :
+  ```lua
+  {
+    symfonyLsp = {
+      consolePath = "bin/console",
+      containerProjectRoot = "",
+      debug = true,
+      environment = "dev",
+      phpCommand = { "php" },
+      projectRoots = {},
+      runtimeIndexing = true,
+      translationDiagnostics = false
+    }
+  }
+  ```
+- `workspace_required` : `true`
+
+---
+
 ## syntax_tree
 
 https://ruby-syntax-tree.github.io/syntax_tree/
@@ -12821,6 +13570,40 @@ Default config:
   ```lua
   { ".streerc", "Gemfile", ".git" }
   ```
+
+---
+
+## sysml_lsp
+
+https://github.com/Open-MBEE/OpenSysML
+
+SysML v2 and KerML language server from OpenSysML.
+
+Install from the release archives, or with Go:
+
+```sh
+go install github.com/Open-MBEE/OpenSysML/cmd/sysml-lsp@latest
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('sysml_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "sysml-lsp", "--stdio" }
+  ```
+- `filetypes` :
+  ```lua
+  { "sysml", "kerml" }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
+  ```
+- `workspace_required` : `false`
 
 ---
 
@@ -13250,6 +14033,14 @@ vim.lsp.enable('terraformls')
 ```
 
 Default config:
+- `capabilities` :
+  ```lua
+  {
+    experimental = {
+      showReferencesCommandId = "client.showReferences"
+    }
+  }
+  ```
 - `cmd` :
   ```lua
   { "terraform-ls", "serve" }
@@ -13258,9 +14049,37 @@ Default config:
   ```lua
   { "terraform", "terraform-vars" }
   ```
+- `on_attach`: [../lsp/terraformls.lua:36](../lsp/terraformls.lua#L36)
 - `root_markers` :
   ```lua
   { ".terraform", ".git" }
+  ```
+
+---
+
+## terragrunt_ls
+
+https://github.com/gruntwork-io/terragrunt-ls
+
+`terragrunt-ls`, a language server for Terragrunt configuration files.
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('terragrunt_ls')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "terragrunt-ls" }
+  ```
+- `filetypes` :
+  ```lua
+  { "hcl" }
+  ```
+- `root_markers` :
+  ```lua
+  { "terragrunt.hcl", ".git" }
   ```
 
 ---
@@ -13606,9 +14425,13 @@ https://github.com/typescript-language-server/typescript-language-server
 
 `ts_ls`, aka `typescript-language-server`, is a Language Server Protocol implementation for TypeScript wrapping `tsserver`. Note that `ts_ls` is not `tsserver`.
 
+While `typescript-language-server` will likely eventually be replaced by [tsc](#tsc), the official language server
+for TypeScript, `typescript-language-server` may still be useful for features such as es5 support.
+
 `typescript-language-server` depends on `typescript`. Both packages can be installed via `npm`:
 ```sh
-npm install -g typescript typescript-language-server
+# if you are using `ts_ls` you will need to install a `typescript` version < 7 for now
+npm install -g typescript@<version> typescript-language-server
 ```
 
 To configure typescript language server, add a
@@ -13631,6 +14454,9 @@ Here's an example that disables type checking in JavaScript files.
 }
 ```
 
+If you also have a `deno.json` or a `deno.jsonc` in your project, the `ts_ls` may not start (depending where the
+deno.json is)
+
 Use the `:LspTypescriptSourceAction` command to see "whole file" ("source") code-actions such as:
 - organize imports
 - remove unused code
@@ -13639,41 +14465,7 @@ Use the `:LspTypescriptGoToSourceDefinition` command to navigate to the source d
 
 ### Monorepo support
 
-`ts_ls` supports monorepos by default. It will automatically find the `tsconfig.json` or `jsconfig.json` corresponding to the package you are working on.
-This works without the need of spawning multiple instances of `ts_ls`, saving memory.
-
-It is recommended to use the same version of TypeScript in all packages, and therefore have it available in your workspace root. The location of the TypeScript binary will be determined automatically, but only once.
-
-Some care must be taken here to correctly infer whether a file is part of a Deno program, or a TS program that
-expects to run in Node or Web Browsers. This supports having a Deno module using the denols LSP as a part of a
-mostly-not-Deno monorepo. We do this by finding the nearest package manager lock file, and the nearest deno.json
-or deno.jsonc.
-
-Example:
-
-```
-project-root
-+-- node_modules/...
-+-- package-lock.json
-+-- package.json
-+-- packages
-    +-- deno-module
-    |   +-- deno.json
-    |   +-- package.json <-- It's normal for Deno projects to have package.json files!
-    |   +-- src
-    |       +-- index.ts <-- this is a Deno file
-    +-- node-module
-        +-- package.json
-        +-- src
-            +-- index.ts <-- a non-Deno file (ie, should use ts_ls or tsgols)
-```
-
-From the file being edited, we walk up to find the nearest package manager lockfile. This is PROJECT ROOT.
-From the file being edited, find the nearest deno.json or deno.jsonc. This is DENO ROOT.
-From the file being edited, find the nearest deno.lock. This is DENO LOCK ROOT
-If DENO LOCK ROOT is found, and PROJECT ROOT is missing or shorter, then this is a deno file, and we abort.
-If DENO ROOT is found, and it's longer than or equal to PROJECT ROOT, then this is a Deno file, and we abort.
-Otherwise, attach at PROJECT ROOT, or the cwd if not found.
+See the monorepo support documentation for [tsc](#tsc)
 
 Snippet to enable the language server:
 ```lua
@@ -13684,7 +14476,7 @@ Commands:
 - editor.action.showReferences
 
 Default config:
-- `cmd`: [../lsp/ts_ls.lua:77](../lsp/ts_ls.lua#L77)
+- `cmd`: [../lsp/ts_ls.lua:50](../lsp/ts_ls.lua#L50)
 - `commands` :
   ```lua
   {
@@ -13707,8 +14499,8 @@ Default config:
     hostInfo = "neovim"
   }
   ```
-- `on_attach`: [../lsp/ts_ls.lua:77](../lsp/ts_ls.lua#L77)
-- `root_dir`: [../lsp/ts_ls.lua:77](../lsp/ts_ls.lua#L77)
+- `on_attach`: [../lsp/ts_ls.lua:50](../lsp/ts_ls.lua#L50)
+- `root_dir`: [../lsp/ts_ls.lua:50](../lsp/ts_ls.lua#L50)
 
 ---
 
@@ -13765,18 +14557,24 @@ Default config:
 
 ---
 
-## tsgo
+## tsc
 
-https://github.com/microsoft/typescript-go
+https://github.com/microsoft/typescript
 
-`typescript-go` is experimental port of the TypeScript compiler (tsc) and language server (tsserver) to the Go programming language.
+TypeScript is a language for application-scale JavaScript.
+TypeScript adds optional types to JavaScript that support tools for large-scale JavaScript applications for any browser, for any host, on any OS.
+TypeScript compiles to readable, standards-based JavaScript.
 
-`tsgo` can be installed via npm `npm install @typescript/native-preview`.
+`tsc` can be installed via npm `npm install typescript`.
+
+The language server (`--lsp`) is only available in the native compiler, TypeScript 7.0
+and newer. An older binary in `node_modules/.bin` is skipped in favour of one on `$PATH`
+that does support it; if no candidate qualifies, the server does not attach.
 
 ### Monorepo support
 
-`tsgo` supports monorepos by default. It will automatically find the `tsconfig.json` or `jsconfig.json` corresponding to the package you are working on.
-This works without the need of spawning multiple instances of `tsgo`, saving memory.
+`tsc` supports monorepos by default. It will automatically find the `tsconfig.json` or `jsconfig.json` corresponding to the package you are working on.
+This works without the need of spawning multiple instances of `tsc`, saving memory.
 
 It is recommended to use the same version of TypeScript in all packages, and therefore have it available in your workspace root. The location of the TypeScript binary will be determined automatically, but only once.
 
@@ -13801,7 +14599,7 @@ project-root
     +-- node-module
         +-- package.json
         +-- src
-            +-- index.ts <-- a non-Deno file (ie, should use ts_ls or tsgols)
+            +-- index.ts <-- a non-Deno file (ie, should use ts_ls or tsc)
 ```
 
 From the file being edited, we walk up to find the nearest package manager lockfile. This is PROJECT ROOT.
@@ -13813,20 +14611,25 @@ Otherwise, attach at PROJECT ROOT, or the cwd if not found.
 
 Snippet to enable the language server:
 ```lua
-vim.lsp.enable('tsgo')
+vim.lsp.enable('tsc')
 ```
 
 Default config:
-- `cmd`: [../lsp/tsgo.lua:48](../lsp/tsgo.lua#L48)
+- `cmd`: [../lsp/tsc.lua:70](../lsp/tsc.lua#L70)
 - `filetypes` :
   ```lua
   { "javascript", "javascriptreact", "typescript", "typescriptreact" }
   ```
-- `root_dir`: [../lsp/tsgo.lua:48](../lsp/tsgo.lua#L48)
+- `root_dir`: [../lsp/tsc.lua:70](../lsp/tsc.lua#L70)
 - `settings` :
   ```lua
   {
-    typescript = {
+    ["js/ts"] = {
+      implementationsCodeLens = {
+        enabled = true,
+        showOnAllClassMethods = true,
+        showOnInterfaceMethods = true
+      },
       inlayHints = {
         enumMemberValues = {
           enabled = true
@@ -13847,6 +14650,71 @@ Default config:
         variableTypes = {
           enabled = true
         }
+      },
+      referencesCodeLens = {
+        enabled = true,
+        showOnAllFunctions = true
+      }
+    }
+  }
+  ```
+
+---
+
+## tsgo
+
+Deprecated in favor of [tsc](#tsc)
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('tsgo')
+```
+
+Default config:
+- `cmd`: [../lsp/tsgo.lua:6](../lsp/tsgo.lua#L6)
+- `filetypes` :
+  ```lua
+  { "javascript", "javascriptreact", "typescript", "typescriptreact" }
+  ```
+- `name` :
+  ```lua
+  "tsc"
+  ```
+- `on_init`: [../lsp/tsgo.lua:6](../lsp/tsgo.lua#L6)
+- `root_dir`: [../lsp/tsgo.lua:6](../lsp/tsgo.lua#L6)
+- `settings` :
+  ```lua
+  {
+    ["js/ts"] = {
+      implementationsCodeLens = {
+        enabled = true,
+        showOnAllClassMethods = true,
+        showOnInterfaceMethods = true
+      },
+      inlayHints = {
+        enumMemberValues = {
+          enabled = true
+        },
+        functionLikeReturnTypes = {
+          enabled = true
+        },
+        parameterNames = {
+          enabled = "literals",
+          suppressWhenArgumentMatchesName = true
+        },
+        parameterTypes = {
+          enabled = true
+        },
+        propertyDeclarationTypes = {
+          enabled = true
+        },
+        variableTypes = {
+          enabled = true
+        }
+      },
+      referencesCodeLens = {
+        enabled = true,
+        showOnAllFunctions = true
       }
     }
   }
@@ -14486,7 +15354,7 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { ".git" }
+  { "verible.filelist", ".git" }
   ```
 
 ---
@@ -14658,8 +15526,9 @@ Default config:
   ```
 - `root_markers` :
   ```lua
-  { "vhdl_ls.toml", ".vhdl_ls.toml" }
+  { "vhdl_ls.toml" }
   ```
+- `workspace_required` : `true`
 
 ---
 
@@ -15179,6 +16048,52 @@ Default config:
 - `settings` :
   ```lua
   {}
+  ```
+
+---
+
+## wolfram_lsp
+
+https://github.com/WolframResearch/LSPServer
+
+LSPServer is an official lsp server for Mathematica.
+
+Installation:
+The LSPServer paclet and its dependencies are included in Mathematica or
+Wolfram Engine installation in recent versions (13.0 and later).
+
+If your Mathematica or Wolfram Engine installation is old and LSPServer is
+not included, you can install it manually in a Mathematica environment:
+```mma
+PacletInstall["CodeParser"]
+PacletInstall["CodeInspector"]
+PacletInstall["CodeFormatter"]
+PacletInstall["LSPServer"]
+```
+
+Snippet to enable the language server:
+```lua
+vim.lsp.enable('wolfram_lsp')
+```
+
+Default config:
+- `cmd` :
+  ```lua
+  { "WolframKernel", "-noinit", "-noprompt", "-nopaclet", "-noicon", "-nostartuppaclets", "-run", 'Needs["LSPServer`"];LSPServer`StartServer[]' }
+  ```
+- `filetypes` :
+  ```lua
+  { "mma" }
+  ```
+- `init_options` :
+  ```lua
+  {
+    semanticTokens = true
+  }
+  ```
+- `root_markers` :
+  ```lua
+  { ".git" }
   ```
 
 ---

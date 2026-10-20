@@ -9,8 +9,10 @@
 - 主题：catppuccin mocha
 - 文件树：neo-tree
 - 搜索：telescope
-- LSP：lua / python / ruff
-- 自动补全：nvim-cmp + luasnip
+- LSP：lua / python / ruff，C#（OmniSharp，Unity 工程会自动生成缓存工程）
+- 自动补全：nvim-cmp + luasnip，括号自动配对（nvim-autopairs）
+- 语法高亮：nvim-treesitter（main 分支，需要 `tree-sitter` CLI 来编译解析器）
+- Copilot：按需请求，不自动弹出
 
 ### 你现在已经配置好的快捷键
 
@@ -33,6 +35,12 @@
 - `Space f f` 查找文件
 - `Space f g` 全局搜索
 - `Space f b` 切换 buffer
+
+#### 补全 / Copilot
+
+- `Ctrl-Space` 手动呼出补全
+- `Ctrl-g` 请求一次 Copilot 建议（普通模式下会先进入插入模式）
+- `Ctrl-y` 接受 Copilot 建议
 
 #### LSP
 
@@ -127,6 +135,8 @@ Vim 最核心的是：
   - 目录：进入
   - 文件：打开
 - `m` 打开 `bunny` 书签跳转
+- `y` 复制选中项（没有选中时为悬停项），同时写入系统文件剪贴板（macOS 可直接在 Finder 粘贴）
+- `Ctrl-p` 把系统剪贴板里的文件粘贴到当前目录（重名时询问覆盖 / 重命名 / 跳过）
 - Windows SSH 会话中按 `c`、`c`，把悬停项或选中项的路径复制到本机终端剪贴板（OSC 52）
 
 ### 建议先学的 Yazi 常用键
@@ -239,6 +249,8 @@ Host <your-windows-host-alias>
 
 - `Ctrl-b [` 进入复制模式
 - 在复制模式中用 `hjkl` / 翻页移动
+- `Space` 开始选择，`Enter` 复制到系统剪贴板并退出（emacs / vi 两套按键都已绑定）
+- 鼠标拖选松开后也会直接复制到系统剪贴板
 - `q` 退出复制模式
 
 #### 插件相关

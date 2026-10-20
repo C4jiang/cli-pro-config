@@ -1,19 +1,30 @@
-[manager]
+# Theme for Yazi >= 26.x. Section names follow the current schema
+# ([mgr], [indicator], [mode], [pick]); the old [manager], hovered,
+# mode_normal and [select] keys are silently ignored by current Yazi.
+[mgr]
 cwd = { fg = "#7aa2f7", bold = true }
-hovered = { fg = "#1f2335", bg = "#7dcfff", bold = true }
-preview_hovered = { underline = true }
 find_keyword = { fg = "#ff9e64", bold = true }
 find_position = { fg = "#bb9af7", bg = "reset", bold = true }
 marker_copied = { fg = "#9ece6a", bg = "#9ece6a" }
 marker_cut = { fg = "#f7768e", bg = "#f7768e" }
 marker_marked = { fg = "#e0af68", bg = "#e0af68" }
 
+[indicator]
+parent = { fg = "#1f2335", bg = "#7dcfff" }
+current = { fg = "#1f2335", bg = "#7dcfff", bold = true }
+preview = { underline = true }
+
+[mode]
+normal_main = { fg = "#1f2335", bg = "#7aa2f7", bold = true }
+normal_alt = { fg = "#7aa2f7", bg = "#292e42" }
+select_main = { fg = "#1f2335", bg = "#9ece6a", bold = true }
+select_alt = { fg = "#9ece6a", bg = "#292e42" }
+unset_main = { fg = "#1f2335", bg = "#f7768e", bold = true }
+unset_alt = { fg = "#f7768e", bg = "#292e42" }
+
 [status]
-separator_open = "["
-separator_close = "]"
-mode_normal = { fg = "#1f2335", bg = "#7aa2f7", bold = true }
-mode_select = { fg = "#1f2335", bg = "#9ece6a", bold = true }
-mode_unset = { fg = "#1f2335", bg = "#f7768e", bold = true }
+sep_left = { open = "[", close = "]" }
+sep_right = { open = "[", close = "]" }
 
 [input]
 border = { fg = "#7aa2f7" }
@@ -21,7 +32,7 @@ title = {}
 value = {}
 selected = { reversed = true }
 
-[select]
+[pick]
 border = { fg = "#7aa2f7" }
 active = { fg = "#bb9af7", bold = true }
 inactive = {}

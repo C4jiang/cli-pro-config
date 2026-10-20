@@ -1,13 +1,5 @@
 ---@meta
 
----@class _.lspconfig.settings.sourcekit.SourcekitLsp.InlayHints
----Display Inlay Hints. Inlay Hints are variable annotations indicating their inferred type. They are only available if you are using Swift 5.6 or later.
----
----```lua
----default = true
----```
----@field enabled? boolean
-
 ---@class _.lspconfig.settings.sourcekit.SourcekitLsp.Trace
 ---Traces the communication between VS Code and the SourceKit-LSP language server.
 ---
@@ -19,7 +11,6 @@
 ---@class _.lspconfig.settings.sourcekit.SourcekitLsp
 ---Disable the running of SourceKit-LSP.
 ---@field disable? boolean
----@field inlayHints? _.lspconfig.settings.sourcekit.SourcekitLsp.InlayHints
 ---Arguments to pass to SourceKit-LSP. Keys and values should be provided as individual entries in the list. e.g. `--experimental-feature=show-macro-expansions`
 ---
 ---```lua
@@ -73,6 +64,14 @@
 ---default = "auto"
 ---```
 ---@field backgroundIndexing? "on" | "off" | "auto"
+---When opening a .sourcekit-lsp/config.json configuration file, whether or not to check if the $schema matches the version of Swift you are using.
+---
+---```lua
+---default = true
+---```
+---@field checkConfigurationSchema? boolean
+---Set the branch to use when setting the `$schema` property of the SourceKit-LSP configuration. For example: "release/6.1" or "main". When this setting is unset, the extension will determine the branch based on the version of the toolchain that is in use.
+---@field configurationBranch? string
 ---Disable SourceKit-LSP. This will turn off features like code completion, error diagnostics and jump-to-definition. Features like swift-testing test discovery will not work correctly.
 ---@field disable? boolean
 ---Controls whether the symbol declaration is included in the results of `Find All References`.
@@ -148,7 +147,7 @@
 ---default = ""
 ---```
 ---@field buildPath? string
----When opening a .sourckit-lsp/config.json configuration file, whether or not to check if the $schema matches the version of Swift you are using.
+---When opening a .sourcekit-lsp/config.json configuration file, whether or not to check if the $schema matches the version of Swift you are using.
 ---
 ---```lua
 ---default = true
@@ -211,6 +210,12 @@
 ---@field ignoreSwiftVersionFile? boolean
 ---Set the branch to use when setting the `$schema` property of the SourceKit-LSP configuration. For example: "release/6.1" or "main". When this setting is unset, the extension will determine the branch based on the version of the toolchain that is in use.
 ---@field lspConfigurationBranch? string
+---The maximum number of directories to watch for changes to a `.swift-version` file, starting at a `Package.swift` and walking upwards towards the root of the file system. A value of `1` watches the directory containing the `Package.swift` only.
+---
+---```lua
+---default = 64
+---```
+---@field maxSwiftVersionFileWatchDepth? integer
 ---Controls whether to open a swift project automatically after creating it.
 ---
 ---```lua

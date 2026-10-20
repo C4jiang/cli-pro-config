@@ -1,13 +1,6 @@
 ---@meta
 
 ---@class _.lspconfig.settings.rust_analyzer.RustAnalyzer.Assist.TermSearch
----Enable borrow checking for term search code assists. If set to false, also there will be
----more suggestions, but some of them may not borrow-check.
----
----```lua
----default = true
----```
----@field borrowcheck? boolean
 ---Term search fuel in "units of work" for assists (Defaults to 1800).
 ---
 ---```lua
@@ -122,6 +115,10 @@
 ---default = { "debug_assertions", "miri" }
 ---```
 ---@field cfgs? string[]
+---Path to a `.cargo/config.toml` style file to pass to cargo via `--config`
+---for every cargo invocation (metadata, build scripts, config discovery).
+---Useful to give rust-analyzer a consistent view of the project configuration.
+---@field configPath? string
 ---Extra arguments that are passed to every cargo invocation.
 ---
 ---```lua
@@ -328,6 +325,12 @@
 ---verbose form `{ "path": "path::to::item", type: "always" }`.
 ---
 ---For traits the type "methods" can be used to only exclude the methods but not the trait
+---itself.
+---
+---For modules the type "sub_items" can be used to only exclude the all items in it but not the module
+---itself. This does not include items defined in nested modules.
+---
+---For enums the type "variants" can be used to only exclude the all variants in it but not the enum
 ---itself.
 ---
 ---This setting also inherits `#rust-analyzer.completion.excludeTraits#`.
@@ -894,7 +897,7 @@
 ---@field minLines? integer
 
 ---@class _.lspconfig.settings.rust_analyzer.RustAnalyzer.InlayHints.ClosureCaptureHints
----Show inlay hints for closure captures.
+---Show inlay hints for closure and coroutine captures.
 ---@field enable? boolean
 
 ---@class _.lspconfig.settings.rust_analyzer.RustAnalyzer.InlayHints.ClosureReturnTypeHints
@@ -1235,7 +1238,7 @@
 ---runs in parallel to handle macro expansion.
 ---
 ---```lua
----default = 1
+---default = 2
 ---```
 ---@field processes? number|"physical"
 ---Internal config, path to proc-macro server executable.
@@ -1247,6 +1250,14 @@
 ---**Note:** Memory profiling is not enabled by default in rust-analyzer builds, you need to build
 ---from source for it.
 ---@field memoryProfile? string
+
+---@class _.lspconfig.settings.rust_analyzer.RustAnalyzer.ProjectCreation
+---Control what happens after `rust-analyzer: Create New Project...` finishes creating a Cargo project.
+---
+---```lua
+---default = "ask"
+---```
+---@field openAfterCreate? "ask" | "open" | "openNewWindow" | "addToWorkspace"
 
 ---@class _.lspconfig.settings.rust_analyzer.RustAnalyzer.References
 ---Exclude imports from find-all-references.
@@ -1702,9 +1713,9 @@
 ---
 ---**Warning**: This format is provisional and subject to change.
 ---
----The discover command should output JSON objects, one per
----line (JSONL format). These objects should correspond to
----this Rust data type:
+---The discover command should output JSON objects to stdout,
+---one per line (JSONL format). These objects should correspond
+---to this Rust data type:
 ---
 ---```norun
 ---#[derive(Debug, Clone, Deserialize, Serialize)]
@@ -1744,6 +1755,9 @@
 ---Only the finished event is required, but the other
 ---variants are encouraged to give users more feedback about
 ---progress or errors.
+---
+---Stderr is not parsed as JSONL. It is treated as command log
+---output and forwarded to rust-analyzer's own logs.
 ---@field discoverConfig? any|table
 ---@field symbol? _.lspconfig.settings.rust_analyzer.RustAnalyzer.Workspace.Symbol
 
@@ -1794,6 +1808,7 @@
 ---@field numThreads? any|number|"physical" | "logical"
 ---@field procMacro? _.lspconfig.settings.rust_analyzer.RustAnalyzer.ProcMacro
 ---@field profiling? _.lspconfig.settings.rust_analyzer.RustAnalyzer.Profiling
+---@field projectCreation? _.lspconfig.settings.rust_analyzer.RustAnalyzer.ProjectCreation
 ---@field references? _.lspconfig.settings.rust_analyzer.RustAnalyzer.References
 ---@field rename? _.lspconfig.settings.rust_analyzer.RustAnalyzer.Rename
 ---Restart the server automatically when settings that require a restart are changed.

@@ -16,7 +16,7 @@ Shared across Windows, Mac, and Linux:
 - **Zsh** (`Shared/zsh/locale.zsh`): Shared shell locale settings (`LANG="en_US.UTF-8"`, `LC_ALL="en_US.UTF-8"`).
 
 ### 2. `Mac/` (macOS 专属)
-- **tmux** (`Mac/tmux/`): Configuration with `copy-command 'pbcopy'` (specifically for Terminal.app compatibility) and its plugin ecosystem.
+- **tmux** (`Mac/tmux/`): Configuration with `copy-command 'pbcopy'` (works in Terminal.app; covers `Enter` in copy mode and mouse-drag selections) and its plugin ecosystem.
 
 ### 3. `Linux/` (Linux 专属)
 - **tmux** (`Linux/tmux/`): Configuration with `copy-command 'xclip -selection clipboard'` for system clipboard access and its plugin ecosystem.
@@ -46,9 +46,13 @@ This repo is a practical, agent-friendly recovery source:
 On macOS with Homebrew:
 
 ```bash
-brew install neovim tmux yazi git ripgrep fd fzf lua-language-server ruff
+brew install neovim tmux yazi git ripgrep fd fzf lua-language-server ruff tree-sitter-cli
 npm install -g pyright
 ```
+
+Version notes (tested with Neovim 0.12, Yazi 26.9, tmux 3.7):
+- **Yazi ≥ 25.x** is required. The configs use the current schema (`[mgr]`, `[indicator]`, `[mode]`, `[pick]`); older `[manager]` sections are silently ignored by current Yazi, which disables custom keymaps and theme colors.
+- **nvim-treesitter (main branch)** compiles parsers locally, so it needs the `tree-sitter` CLI (≥ 0.25) and a C compiler. Parsers are installed on first start; check with `:checkhealth nvim-treesitter`.
 
 ### 字体依赖与图标支持 (Font Dependency & Icons Support)
 

@@ -15,6 +15,7 @@ Configuration ............... |neo-tree-configuration|
   Setup ..................... |neo-tree-setup|
   Source Selector ........... |neo-tree-source-selector|
   Filtered Items ............ |neo-tree-filtered-items|
+  Trash ..................... |neo-tree-trash|
   Preview Mode .............. |neo-tree-preview-mode|
   Hijack Netrw Behavior ..... |neo-tree-netrw-hijack|
   Component Configs ......... |neo-tree-component-configs|
@@ -186,6 +187,30 @@ HELP                                                            *neo-tree-help*
                pressing enter will not execute that command, it will just
                execute whatever the enter key is mapped to.
 
+SELECTION                                                  *neo-tree-selection*
+
+In Neo-tree, nodes are considered selected if they are:
+- targeted by |visual-mode| selection
+- tagged as `selected`.
+
+(Additionally, if there are any nodes tagged as `selected`, then the node under
+the cursor counts too, even in Normal mode.)
+
+Nodes can be tagged as `selected` using the following commands:
+
+<tab>              = select  Toggles whether a node is tagged as selected. In
+                             Visual mode, tags all targeted nodes unless they
+                             were all already tagged, in which case they will
+                             all be untagged.
+                             Supports visual selection. ~
+
+<C-S-i>  = invert_selection  Inverts the selection tags on targeted node(s).
+                             In Normal mode, targets all visible nodes.
+                             Supports visual selection. ~
+
+See |neo-tree-custom-mappings-selection| for how to write commands that use
+selected nodes. Due to limitations of the current keymap system, there is
+currently no way to write your own commands that do selection.
 
 NAVIGATION                                                *neo-tree-navigation*
 
@@ -194,7 +219,7 @@ are defined by default. All built-in commands are listed here but some are not
 mapped by default. See |neo-tree-custom-commands| for details on how to use them
 in a custom mapping.
 
-Note: The "selected" item is the line the cursor is currently on.
+Note: The "targeted" item is the one on the line the cursor is currently on.
 
 <             = prev_source: Switches to the previous source.
 
@@ -202,16 +227,14 @@ Note: The "selected" item is the line the cursor is currently on.
 
 <bs>          = navigate_up: Moves the root directory up one level.
 
-.             = set_root:    Changes the root directory to the currently
-                             selected folder.
+.             = set_root:    Changes the root directory to the targeted
+                             directory.
 
 <space>       = toggle_node  Expand or collapse a node with children, which
                              may be a directory or a nested file.
 
-<2-LeftMouse> = open:        Expand or collapse a folder. If a file is selected,
-                             open it in the window closest to the tree.
-
-<cr>          = open:        Same as above.
+<2-LeftMouse> = open:        Expand or collapse a directory, or open a file
+<cr>                         in the window closest to the tree.
 
 C             = close_node:  Close node if it is open, else close it's parent.
 
@@ -258,15 +281,15 @@ t             = open_tabnew: Same as open, but opens in a new tab.
                              |:drop| command with the |:tab| modifier.
 
 w = open_with_window_picker: Uses the `window-picker` plugin to select a window
-                             to open the selected node in. Requires that
+                             to open the targeted node in. Requires that
                              https://github.com/s1n7ax/nvim-window-picker
                              be installed.
 
-   split_with_window_picker: Same as `open_with_window_picker` but opens split
-                             in selected node instead.
+   split_with_window_picker: Same as `open_with_window_picker` but opens a split
+                             with the targeted node instead.
 
-  vsplit_with_window_picker: Same as `open_with_window_picker` but opens
-                             vertical split in selected node instead.
+  vsplit_with_window_picker: Same as `split_with_window_picker` but with a
+                             vertical split.
 
 [g      = prev_git_modified: Jump to the previous file reported by `git status`
                              that is within the current working directory.
@@ -276,8 +299,20 @@ w = open_with_window_picker: Uses the `window-picker` plugin to select a window
                              that is within the current working directory.
                              This will loop around if you are on the last one.
 
+<C-s>          = quick_jump: Enters a temporary "jump" mode where icons are
+                             replaced with jump labels. Inputting the labels
+                             will jump to the corresponding node, inputting
+                             otherwise will exit the mode.
+
+                             `config.jump_labels` sets what characters are used
+                             for jump labels (prioritized in the order listed),
+                             `config.on_jump` can either be "open_or_toggle"
+                             (default) or `fun(state, target_node)`, where
+                             `target_node` is the node that was jumped to.
+
 
 FILE ACTIONS                                            *neo-tree-file-actions*
+
 a    = add:                  Create a new file OR directory. Add a `/` to the
                              end of the name to make a directory. This command
                              supports an optional `config.show_path` option
@@ -287,7 +322,7 @@ a    = add:                  Create a new file OR directory. Add a `/` to the
                              `"none"`:     which is the default.
                              `"relative"`: shows the portion which is relative
                                          to the current root of the tree.
-                             `"absolute"`: is the full path to the current
+                             `"absolute"`: is the full path to the targeted
                                          directory.
 
                              The file path also supports BASH style brace
@@ -306,10 +341,22 @@ A    = add_directory:        Create a new directory, in this mode it does not
                              BASH style brace expansion as explained in `add`
                              command. Also accepts `config.show_path` options
 
-d    = delete:               Delete the selected file or directory.
-                             Supports visual selection.~
+d    = delete:               Delete the targeted file/directory.
+                             Supports selection. ~
 
-i    = show_file_details     Show file details in a popup window, such as size
+T    = trash:                Trash the targeted file/directory.
+                             See |neo-tree-trash| to configure.
+                             Supports selection. ~
+                             Supports undo, depending on command used. ~
+
+u    = undo:                 Reverts the most recent undoable action.
+
+U    = restore_from_trash:   Restores the targeted file or directory when used on
+                             items inside the trash folder. See |neo-tree-trash|
+                             for supported OSs.
+                             Supports selection. ~
+
+i    = show_file_details:    Show file details in a popup window, such as size
                              and last modified date.
 
                              This command supports two optional options to
@@ -326,29 +373,29 @@ i    = show_file_details     Show file details in a popup window, such as size
                              If the options are not set, they default to the
                              format string "%Y-%m-%d %I:%M %p".
 
-r    = rename:               Rename the selected file or directory.
+r    = rename:               Rename the targeted file or directory.
 
-b    = rename_basename:      Rename the selected file or directory without the
+b    = rename_basename:      Rename the targeted file or directory without the
                              extension.
 
 y    = copy_to_clipboard:    Mark file to be copied.
-                             Supports visual selection.~
+                             Supports selection.~
 
 x    = cut_to_clipboard:     Mark file to be cut (moved).
-                             Supports visual selection.~
+                             Supports selection.~
 
-p    = paste_from_clipboard: Copy/move each marked file to the selected folder.
+p    = paste_from_clipboard: Copy/move each marked file to the targeted
+                             directory.
 
 <C-r> = clear_clipboard:     Clears the clipboard.
 
-c    = copy:                 Copy the selected file or directory.
+c    = copy:                 Copy the targeted file or directory.
                              Also accepts the optional `config.show_path` option
                              like the add file action.
 
-m    = move:                 Move the selected file or directory.
+m    = move:                 Move the targeted file or directory.
                              Also accepts the optional `config.show_path` option
                              like the add file action.
-
 
 VIEW CHANGES                                            *neo-tree-view-changes*
 H  = toggle_hidden:  Toggle whether hidden (filtered items) are shown or not.
@@ -534,32 +581,42 @@ specific to that source and will not work for others.
 
 
 CUSTOM MAPPINGS WITH VISUAL MODE               *neo-tree-custom-mappings-visual*
+                                            *neo-tree-custom-mappings-selection*
 
-If you want to create a mapping that supports visual mode, the way to do that
-is to add a second command where the name is the same as the normal mode
-command, but with `_visual` added to the end. Any mapping for this command will
-then work in either normal or visual mode.
+See |neo-tree-selection| for an overview on how selection works.
 
-The `_visual` version of the command will be called with a second argument
-which is a list of the nodes that were selected when the command was called.
+To create a command that can operate on selected nodes, add a second command
+with `_visual` appended onto its name. When a `_visual` command exists and
+selected nodes exist (either due to visual selection or nodes tagged as
+selected) the `_visual` command will be called with the current state and the
+list of selected nodes.
 
-For example, this is how the built-in `delete` command is defined:
+For example, this is a simplified version of the `delete` command:
 
 >lua
-    M.delete = function(state, callback)
+    M.delete = function(state)
       local tree = state.tree
       local node = tree:get_node()
-      fs_actions.delete_node(node.path, callback)
+      fs_actions.delete_node(node.path)
     end
 
-    M.delete_visual = function(state, selected_nodes, callback)
+    M.delete_visual = function(state, selected_nodes)
       local paths_to_delete = {}
-      for _, node_to_delete in pairs(selected_nodes) do
+      for _, node_to_delete in ipairs(selected_nodes) do
         table.insert(paths_to_delete, node_to_delete.path)
       end
-      fs_actions.delete_nodes(paths_to_delete, callback)
+      fs_actions.delete_nodes(paths_to_delete, function()
+        -- unselect deleted nodes
+        for _, id in pairs(state.selected) do
+          local file_exists = uv.fs_lstat(id)
+          if not file_exists then state.selected[id] = nil end
+        end
+      end)
     end
 <
+
+Additionally, you can index `selected_nodes` with `from_visual_selection` and
+`from_tags` to get the respective lists of nodes.
 
 CUSTOM MAPPINGS WITH ARGUMENTS               *neo-tree-custom-mappings-args*
 
@@ -798,7 +855,7 @@ wish to remove a default mapping without overriding it with your own function,
 assign it the string "none". This will cause it to be skipped and allow any
 existing global mappings to work.
 
-NOTE: SOME OPTIONS ARE ONLY DOCUMENTED IN THE DEFAULT CONFIG!~
+NOTE: SOME OPTIONS ARE ONLY DOCUMENTED IN THE DEFAULT CONFIG! ~
 Run `:lua require("neo-tree").paste_default_config()` to dump the fully
 commented default config in your current file. Even if you don't want to use
 that config as your starting point, you still may want to dump it to a blank
@@ -975,8 +1032,135 @@ In addition to `"tab"` and `"window"`, you can also set the target to `"global"`
 for either option, which is the same as using the |cd| command. Setting the target
 to `"none"` will prevent neo-tree from setting vim's cwd for that position.
 
+TRASH                                                            *neo-tree-trash*
 
-FILTERED ITEMS                                         *neo-tree-filtered-items*
+Neo-tree can trash files with the `trash` command (`T` by default).
+
+Support for undoable trash operations and the ability to restore any file from a
+trash bin depends on OS (see below). The default binds for these, are `u` for
+the `undo` command, and `U` for the `restore_from_trash` command.
+
+Neo-tree has a variety of built-in methods it tries to use, depending on OS. In
+order, these are:
+
+MacOS:
+- `trash`,
+- `osascript` commands.
+
+Linux:
+- `gio trash` (supports undo, and restoration)
+- Neo-tree's native implementation of the FreeDesktop XDG trash spec at
+`require('neo-tree.trash.freedesktop')`. (supports undo, and restoration)
+
+Windows:
+- `PowerShell` commands (supports restoration).
+
+You can configure the command used by specifying `trash.command` in `setup()`:
+
+>lua
+    require("neo-tree").setup({
+      trash = {
+        -- the default - uses built-ins.
+        command = nil,
+        -- Use Neo-tree's built-in freedesktop trasher over `gio trash`
+        -- command = function(...) require('neo-tree.trash.freedesktop').generate_trashfunc(...) end
+      }
+    })
+<
+
+This option will be attempted first, before falling back to the built-ins listed
+above. The accepted formats for this option are:
+
+1. An `rm`-like trash command to use. Neo-tree will append all the filepaths
+being trashed after the last argument given.
+
+>lua
+    require("neo-tree").setup({
+      trash = {
+        command = { "your-trash-cli", "--put", "--" }
+      }
+    })
+<
+
+2. A function that returns a list of commands to execute:
+
+>lua
+    require("neo-tree").setup({
+      trash = {
+        ---@type neotree.trash.CommandGenerator
+        command = function(paths)
+          if not require("neo-tree.utils").executable("mv") then
+            return nil -- defer to built-ins
+          end
+          local cmds = {}
+          for i, p in ipairs(paths) do
+            cmds[#cmds+1] = { "mv", p, ("%s/trash"):format(vim.env.HOME) }
+          end
+          return cmds
+        end
+      }
+    })
+<
+
+(Neo-tree will attempt to run every command in-order, and log output for each
+command that returns with a non-zero error code).
+
+3. Or a function that, itself, returns an internal function that does the
+deletion, which will be executed immediately.
+
+The internal function returns a boolean indicating whether it succeeded
+(usually, whether it trashed every file given) and may return an additional
+restore function that, when called (via Neo-tree's `undo` keymap), should undo
+the trashing as best it can.
+
+This additional restore function returns a boolean indicating whether it fully
+succeeded or not.
+
+>lua
+    require("neo-tree").setup({
+      trash = {
+        ---@type neotree.trash.FunctionGenerator
+        command = function(paths)
+          if not setup then
+            return nil -- defer to built-ins
+          end
+          ---@type neotree.trash.InternalFunction
+          return function()
+            local paths_in_trash = {}
+            for i, p in ipairs(paths) do
+              local trashed = false
+              -- ... logic to trash each path
+              if not trashed then
+                require("neo-tree.log").warn("couldn't trash", p, "because...")
+              else
+                paths_in_trash[#paths_in_trash + 1] = "/some/path/" .. p
+              end
+            end
+
+            -- Restore functions are optional
+            ---@type neotree.trash.RestoreInternalFunction
+            local restorefunc = function()
+              local all_restored = true
+              for i, p in ipairs(paths_in_trash) do
+                local restored = false
+                -- ... logic to restore each path
+                if restored then
+                  require("neo-tree.log").warn("couldn't restore", p, "because...")
+                else
+                  all_restored = false
+                end
+              end
+              return all_restored
+            end
+
+            return #paths_in_trash == #paths, restorefunc
+          end
+        end
+      }
+    })
+<
+
+FILTERED ITEMS                                          *neo-tree-filtered-items*
 
 The `filesystem` source has a `filtered_items` section in it's config that
 allows you to specify what files and folders should be hidden. By default, any
@@ -1670,20 +1854,22 @@ property: `diagnostics_lookup`, which is a table where the keys are file names
 and the values are tables with diagnostic counts by severity level.
 
 "vim_buffer_changed" ~
-Fired on the following autocmd events: |BufDelete|, |BufWritePost|,
-|BufFilePost|, |BufNew|
+Fired on |BufWritePost|
+
+"vim_buffer_deleted" ~
+Fired on |BufWipeout| and |BufDelete|
 
 "vim_buffer_enter" ~
-Fired on the following autocmd events: |BufEnter|, |BufWinEnter|
+Fired on |BufEnter| and |BufWinEnter|
 
 "vim_dir_changed" ~
-Fired on the |DirChanged| autocmd event
+Fired on |DirChanged|
 
 "vim_win_enter" ~
-Fired on the |WinEnter| autocmd event
+Fired on |WinEnter|
 
 "vim_colorscheme" ~
-Fired on the |ColorScheme| autocmd event
+Fired on |ColorScheme|
 
 
 You can also define your own with:
@@ -2126,6 +2312,7 @@ specific commands:
       ["gr"] = "git_revert_file",
       ["gc"] = "git_commit"
       ["gp"] = "git_push",
+      ["gl"] = "git_pull",
       ["gg"] = "git_commit_and_push",
 <
 

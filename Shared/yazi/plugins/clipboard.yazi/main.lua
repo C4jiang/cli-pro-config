@@ -16,22 +16,21 @@
 ---@alias ClipboardDisplayServer "x11"|"wayland"|"unknown"
 ---@alias ClipboardConflictChoice "overwrite"|"rename"|"skip"
 
----@param state table
 ---@return string[]
 local get_selected_paths = ya.sync(function()
-	local folder = cx.active.current
-	local selected = folder.selected
+	-- Yazi >= 25.x keeps the selection on the tab (`cx.active.selected`);
+	-- the old `cx.active.current.selected` field no longer exists.
+	local tab = cx.active
 	local paths = {}
+	for _, file in pairs(tab.selected) do
+		paths[#paths + 1] = tostring(file.url)
+	end
 
 	-- If no files are selected, use the hovered file
-	if next(selected) == nil then
-		local h = folder.hovered
+	if #paths == 0 then
+		local h = tab.current.hovered
 		if h then
-			table.insert(paths, tostring(h.url))
-		end
-	else
-		for url, _ in pairs(selected) do
-			table.insert(paths, tostring(url))
+			paths[1] = tostring(h.url)
 		end
 	end
 
@@ -46,12 +45,9 @@ end)
 
 ---@class ClipboardPlugin
 ---@field notify_unknown_display_server boolean
+-- Debug output goes to Yazi's own log (enable with YAZI_LOG=debug).
 local function log_debug(msg)
-	local f = io.open("/home/dev/clipboard_debug.log", "a")
-	if f then
-		f:write(os.date("%Y-%m-%d %H:%M:%S") .. " DEBUG: " .. tostring(msg) .. "\n")
-		f:close()
-	end
+	ya.dbg("Clipboard", tostring(msg))
 end
 
 ---@param value string
@@ -409,7 +405,11 @@ end
 ---@return string? cmd
 ---@return string? err
 function M:copy_windows_cmd(paths)
-	local tmp = os.getenv("TEMP") .. "\\clipboard_yazi_" .. os.time() .. ".txt"
+	local temp_dir = os.getenv("TEMP") or os.getenv("TMP")
+	if not temp_dir then
+		return nil, "TEMP is not set"
+	end
+	local tmp = temp_dir .. "\\clipboard_yazi_" .. os.time() .. ".txt"
 	local f = io.open(tmp, "w")
 	if not f then
 		return nil, "Failed to create temp file: " .. tmp
@@ -480,6 +480,11 @@ function M:paste()
 				local choice = apply_all
 				if not choice then
 					choice, apply_all = self:ask_conflict(name, #paths > 1)
+				end
+				-- Pasting into the file's own directory: "overwrite" would copy the
+				-- file onto itself (which can truncate it), so treat it as skip.
+				if choice == "overwrite" and tostring(Url(src)) == dest then
+					choice = "skip"
 				end
 				if choice == "skip" then
 					skipped = skipped + 1
@@ -784,11 +789,7 @@ end
 ---@param msg string
 ---@return nil
 function M:notify_error(msg)
-	local f = io.open("/home/dev/clipboard_debug.log", "a")
-	if f then
-		f:write(os.date("%Y-%m-%d %H:%M:%S") .. " ERROR: " .. tostring(msg) .. "\n")
-		f:close()
-	end
+	ya.err("Clipboard", tostring(msg))
 	ya.notify({ title = "Clipboard", content = msg, timeout = 6.5, level = "error" })
 end
 

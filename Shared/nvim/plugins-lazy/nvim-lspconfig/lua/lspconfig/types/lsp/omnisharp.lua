@@ -321,6 +321,14 @@
 ---```
 ---@field triggerCompletionInArgumentLists? boolean
 
+---@class _.lspconfig.settings.omnisharp.Dotnet.CopilotDotnetPlugin
+---%configuration.dotnet.copilotDotnetPlugin.enableAutoInstall%
+---
+---```lua
+---default = true
+---```
+---@field enableAutoInstall? boolean
+
 ---@class _.lspconfig.settings.omnisharp.Dotnet.Diagnostics
 ---%configuration.dotnet.diagnostics.reportInformationAsHint%
 ---
@@ -427,6 +435,8 @@
 ---@field roslynCopilot? string
 ---%configuration.dotnet.server.componentPaths.roslynDevKit%
 ---@field roslynDevKit? string
+---%configuration.dotnet.server.componentPaths.testDiscovery%
+---@field testDiscovery? string
 ---%configuration.dotnet.server.componentPaths.xamlTools%
 ---@field xamlTools? string
 
@@ -483,6 +493,10 @@
 ---default = true
 ---```
 ---@field searchReferenceAssemblies? boolean
+
+---@class _.lspconfig.settings.omnisharp.Dotnet.Testing
+---%configuration.dotnet.testing.useSemanticTestDiscovery%
+---@field useSemanticTestDiscovery? boolean
 
 ---@class _.lspconfig.settings.omnisharp.Dotnet.TypeMembers
 ---%configuration.dotnet.typeMembers.memberInsertionLocation%
@@ -718,6 +732,7 @@
 ---@field backgroundAnalysis? _.lspconfig.settings.omnisharp.Dotnet.BackgroundAnalysis
 ---@field codeLens? _.lspconfig.settings.omnisharp.Dotnet.CodeLens
 ---@field completion? _.lspconfig.settings.omnisharp.Dotnet.Completion
+---@field copilotDotnetPlugin? _.lspconfig.settings.omnisharp.Dotnet.CopilotDotnetPlugin
 ---%configuration.dotnet.defaultSolution.description%
 ---@field defaultSolution? string
 ---@field diagnostics? _.lspconfig.settings.omnisharp.Dotnet.Diagnostics
@@ -738,6 +753,7 @@
 ---@field quickInfo? _.lspconfig.settings.omnisharp.Dotnet.QuickInfo
 ---@field server? _.lspconfig.settings.omnisharp.Dotnet.Server
 ---@field symbolSearch? _.lspconfig.settings.omnisharp.Dotnet.SymbolSearch
+---@field testing? _.lspconfig.settings.omnisharp.Dotnet.Testing
 ---@field typeMembers? _.lspconfig.settings.omnisharp.Dotnet.TypeMembers
 ---%configuration.dotnet.unitTestDebuggingOptions%
 ---
@@ -835,6 +851,10 @@
 ---```
 ---@field useModernNet? boolean
 
+---@class _.lspconfig.settings.omnisharp.Razor.Advanced
+---%configuration.razor.razor.advanced.showAllCSharpCodeActions%
+---@field showAllCSharpCodeActions? boolean
+
 ---@class _.lspconfig.settings.omnisharp.Razor.Completion
 ---%configuration.razor.razor.completion.commitElementsWithSpace%
 ---@field commitElementsWithSpace? boolean
@@ -860,6 +880,7 @@
 ---@field path? string
 
 ---@class _.lspconfig.settings.omnisharp.Razor
+---@field advanced? _.lspconfig.settings.omnisharp.Razor.Advanced
 ---@field completion? _.lspconfig.settings.omnisharp.Razor.Completion
 ---%configuration.omnisharp.razor.devmode%
 ---@field devmode? boolean
